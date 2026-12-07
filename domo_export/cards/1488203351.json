@@ -1,0 +1,88 @@
+{
+  "id": 1488203351,
+  "urn": "1488203351",
+  "title": "Lead-to-Sale Rate by Program Tier",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_vert_bar",
+  "owners": [
+    {
+      "id": 1873320415,
+      "type": "USER",
+      "displayName": "Marcus Okafor"
+    }
+  ],
+  "created": 1657065600000,
+  "lastModified": 1680825600000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889321
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Program Tier",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_baa5278d-6b77-4ab7-b19f-bf8e57b054c0",
+            "column": "Lead to Sale %",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [
+          {
+            "column": "Program Tier"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_baa5278d-6b77-4ab7-b19f-bf8e57b054c0",
+        "name": "Lead to Sale %",
+        "formula": "SUM(`Matched Sales`) / NULLIF(SUM(`Leads`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Lead-to-Sale Rate by Program Tier",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_vert_bar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

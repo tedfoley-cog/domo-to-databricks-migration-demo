@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1873320411,
+    "displayName": "Dana Whitfield",
+    "title": "VP, Dealer Performance",
+    "role": "Participant",
+    "groups": [
+      1310007
+    ],
+    "email": "dana.whitfield@meridiandealer.example"
+  },
+  {
+    "id": 1873320415,
+    "displayName": "Marcus Okafor",
+    "title": "Sr. BI Developer",
+    "role": "Privileged",
+    "groups": [
+      1310014
+    ],
+    "email": "marcus.okafor@meridiandealer.example"
+  },
+  {
+    "id": 1873320418,
+    "displayName": "Jenna Lindqvist",
+    "title": "Marketing Analytics Manager",
+    "role": "Privileged",
+    "groups": [
+      1310014
+    ],
+    "email": "jenna.lindqvist@meridiandealer.example"
+  },
+  {
+    "id": 1873320420,
+    "displayName": "Sanjay Patel",
+    "title": "Data Engineer",
+    "role": "Privileged",
+    "groups": [
+      1310014
+    ],
+    "email": "sanjay.patel@meridiandealer.example"
+  },
+  {
+    "id": 1873320422,
+    "displayName": "Rob Delacruz",
+    "title": "Analyst",
+    "role": "Privileged",
+    "groups": [
+      1310014
+    ],
+    "email": "rob.delacruz@meridiandealer.example"
+  },
+  {
+    "id": 1873320430,
+    "displayName": "Kim Oyelaran",
+    "title": "Director, Paid Media",
+    "role": "Participant",
+    "groups": [
+      1310021
+    ],
+    "email": "kim.oyelaran@meridiandealer.example"
+  },
+  {
+    "id": 1873320431,
+    "displayName": "Ethan Morrow",
+    "title": "Paid Media Specialist",
+    "role": "Participant",
+    "groups": [
+      1310021
+    ],
+    "email": "ethan.morrow@meridiandealer.example"
+  },
+  {
+    "id": 1873320440,
+    "displayName": "Laura Benson",
+    "title": "Field Manager - Great Lakes",
+    "role": "Participant",
+    "groups": [
+      1310028
+    ],
+    "email": "laura.benson@meridiandealer.example"
+  },
+  {
+    "id": 1873320441,
+    "displayName": "Tomás Herrera",
+    "title": "Field Manager - West",
+    "role": "Participant",
+    "groups": [
+      1310035
+    ],
+    "email": "tomas.herrera@meridiandealer.example"
+  },
+  {
+    "id": 1873320442,
+    "displayName": "Grace Nakamura",
+    "title": "Field Manager - Northeast",
+    "role": "Participant",
+    "groups": [
+      1310042
+    ],
+    "email": "grace.nakamura@meridiandealer.example"
+  },
+  {
+    "id": 1873320443,
+    "displayName": "Darnell Price",
+    "title": "Field Manager - Southeast",
+    "role": "Participant",
+    "groups": [
+      1310049
+    ],
+    "email": "darnell.price@meridiandealer.example"
+  },
+  {
+    "id": 1873320444,
+    "displayName": "Olivia Brandt",
+    "title": "Field Manager - Central",
+    "role": "Participant",
+    "groups": [
+      1310056
+    ],
+    "email": "olivia.brandt@meridiandealer.example"
+  },
+  {
+    "id": 1873320450,
+    "displayName": "svc-domo-migration",
+    "title": "Service account (PDP exempt)",
+    "role": "Admin",
+    "groups": [
+      1310063
+    ],
+    "email": "svc-domo-migration@meridiandealer.example"
+  }
+]

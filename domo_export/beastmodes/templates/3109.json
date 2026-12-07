@@ -1,0 +1,57 @@
+{
+  "id": 3109,
+  "name": "CTR",
+  "owner": 1873320431,
+  "locked": false,
+  "global": false,
+  "expression": "SUM(`Clicks`) / NULLIF(SUM(`Impressions`), 0)",
+  "checkSum": "e3e06565b01bf8c54ce3a45a5c428d63a8ae7876",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1488204102"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_7abc830e-81dc-414f-97d0-d578c1dbb130",
+  "created": 1659970800000,
+  "lastModified": 1676646000000,
+  "aggregated": true,
+  "analytic": false,
+  "nonAggregatedColumns": [],
+  "dataType": "DOUBLE",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Clicks`",
+      "columnPosition": 4
+    },
+    {
+      "columnName": "`Impressions`",
+      "columnPosition": 27
+    }
+  ],
+  "functions": [
+    "SUM",
+    "NULLIF",
+    "DOMO_OP_DIVIDE"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

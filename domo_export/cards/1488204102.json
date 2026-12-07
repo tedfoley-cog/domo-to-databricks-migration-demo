@@ -1,0 +1,88 @@
+{
+  "id": 1488204102,
+  "urn": "1488204102",
+  "title": "CTR by Platform",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_vert_bar",
+  "owners": [
+    {
+      "id": 1873320431,
+      "type": "USER",
+      "displayName": "Ethan Morrow"
+    }
+  ],
+  "created": 1659916800000,
+  "lastModified": 1701302400000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+      "dataSourceName": "Media Spend Unified Daily",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889377
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Platform",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_7abc830e-81dc-414f-97d0-d578c1dbb130",
+            "column": "CTR",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [
+          {
+            "column": "Platform"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_7abc830e-81dc-414f-97d0-d578c1dbb130",
+        "name": "CTR",
+        "formula": "SUM(`Clicks`) / NULLIF(SUM(`Impressions`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "CTR by Platform",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_vert_bar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

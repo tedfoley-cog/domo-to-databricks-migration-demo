@@ -1,0 +1,44 @@
+{
+  "id": "60c53166-cb9a-4756-a4b6-2a6d93091816",
+  "name": "Lead Funnel Daily (OLD)",
+  "description": "Superseded by Lead Funnel Daily in 2025. Dataflow disabled.",
+  "rows": 118204,
+  "columns": 4,
+  "schema": {
+    "columns": [
+      {
+        "type": "DATE",
+        "name": "Lead Date"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer"
+      },
+      {
+        "type": "LONG",
+        "name": "Lead Count"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Media Cost"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320422,
+    "name": "Rob Delacruz"
+  },
+  "createdAt": "2020-10-01T17:00:00Z",
+  "updatedAt": "2025-03-14T06:03:00Z",
+  "dataCurrentAt": "2025-03-14T06:03:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "dataflow",
+    "transportType": "DATAFLOW",
+    "updateMethod": "REPLACE",
+    "schedule": "Disabled"
+  },
+  "dataflowId": 29,
+  "extract": null
+}

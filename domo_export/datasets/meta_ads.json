@@ -1,0 +1,61 @@
+{
+  "id": "8b4ed8bf-6746-44a5-b041-37c658ea36e1",
+  "name": "Facebook Ads | Ad Insights Daily",
+  "description": "Meta Marketing API insights at campaign/day grain for all dealer ad accounts.",
+  "rows": 21439,
+  "columns": 7,
+  "schema": {
+    "columns": [
+      {
+        "type": "DATE",
+        "name": "Date Start"
+      },
+      {
+        "type": "STRING",
+        "name": "Account ID"
+      },
+      {
+        "type": "STRING",
+        "name": "Campaign Name"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Spend"
+      },
+      {
+        "type": "LONG",
+        "name": "Impressions"
+      },
+      {
+        "type": "LONG",
+        "name": "Link Clicks"
+      },
+      {
+        "type": "LONG",
+        "name": "Leads"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320430,
+    "name": "Kim Oyelaran"
+  },
+  "createdAt": "2021-01-12T14:00:00Z",
+  "updatedAt": "2026-12-01T05:14:00Z",
+  "dataCurrentAt": "2026-12-01T05:14:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "facebook-ads-v2",
+    "transportType": "CONNECTOR",
+    "updateMethod": "REPLACE",
+    "schedule": "Daily at 5:00 AM ET"
+  },
+  "dataflowId": null,
+  "extract": {
+    "file": "data/meta_ads.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 21439
+  }
+}

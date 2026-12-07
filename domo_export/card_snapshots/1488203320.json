@@ -1,0 +1,25 @@
+{
+  "cardId": 1488203320,
+  "cardTitle": "Leads — November 2026",
+  "pageId": 1204889321,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Leads",
+      "type": "LONG"
+    },
+    {
+      "name": "Prior Period Leads",
+      "type": "LONG"
+    }
+  ],
+  "rows": [
+    [
+      4055,
+      3997
+    ]
+  ]
+}

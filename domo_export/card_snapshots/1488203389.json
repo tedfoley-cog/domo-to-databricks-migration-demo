@@ -1,0 +1,45 @@
+{
+  "cardId": 1488203389,
+  "cardTitle": "Dealers Quiet 7+ Days",
+  "pageId": 1204889321,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Dealer Name",
+      "type": "STRING"
+    },
+    {
+      "name": "Region",
+      "type": "STRING"
+    },
+    {
+      "name": "Days Since Last Lead",
+      "type": "LONG"
+    }
+  ],
+  "rows": [
+    [
+      "Unknown (D48817)",
+      "Unassigned",
+      318
+    ],
+    [
+      "Unknown (D99001)",
+      "Unassigned",
+      25
+    ],
+    [
+      "Capitol Auto Center",
+      "Northeast",
+      12
+    ],
+    [
+      "Cornerstone Auto Center",
+      "Central",
+      10
+    ]
+  ]
+}

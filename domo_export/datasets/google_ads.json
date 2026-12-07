@@ -1,0 +1,65 @@
+{
+  "id": "618db1b7-b3e2-4ec4-8dbb-7344e1a8c4e8",
+  "name": "Google Ads | Campaign Performance Daily",
+  "description": "MCC-level pull of every dealer sub-account. Cost in micros.",
+  "rows": 25151,
+  "columns": 8,
+  "schema": {
+    "columns": [
+      {
+        "type": "DATE",
+        "name": "Date"
+      },
+      {
+        "type": "STRING",
+        "name": "Customer ID"
+      },
+      {
+        "type": "STRING",
+        "name": "Campaign ID"
+      },
+      {
+        "type": "STRING",
+        "name": "Campaign Name"
+      },
+      {
+        "type": "LONG",
+        "name": "Cost Micros"
+      },
+      {
+        "type": "LONG",
+        "name": "Impressions"
+      },
+      {
+        "type": "LONG",
+        "name": "Clicks"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Conversions"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320430,
+    "name": "Kim Oyelaran"
+  },
+  "createdAt": "2020-11-02T16:10:00Z",
+  "updatedAt": "2026-12-01T05:09:00Z",
+  "dataCurrentAt": "2026-12-01T05:09:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "adwords-v2",
+    "transportType": "CONNECTOR",
+    "updateMethod": "REPLACE",
+    "schedule": "Daily at 5:00 AM ET"
+  },
+  "dataflowId": null,
+  "extract": {
+    "file": "data/google_ads.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 25151
+  }
+}

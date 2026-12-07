@@ -1,0 +1,408 @@
+{
+  "results": [
+    {
+      "id": 3101,
+      "name": "Cost per Lead",
+      "owner": 1873320415,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(`Spend`) / NULLIF(SUM(`Leads`), 0)",
+      "checkSum": "5bbe2de28889d952c98c675eac9f232d93ba3def",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203345"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488205001"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203999"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_04502113-e793-4ade-a8af-fcbed126c5cd",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3102,
+      "name": "Lead to Sale %",
+      "owner": 1873320415,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(`Matched Sales`) / NULLIF(SUM(`Leads`), 0)",
+      "checkSum": "49a268c4c5c03fcaaef5fc9f5463c61ab770a593",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203351"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488205001"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_baa5278d-6b77-4ab7-b19f-bf8e57b054c0",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3103,
+      "name": "Share of Month Leads",
+      "owner": 1873320418,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(`Leads`) / SUM(SUM(`Leads`) FIXED (BY `Month`))",
+      "checkSum": "f9468a42bce0c37927002fd0b00bc63f5093ab04",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203366"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_72aab117-e8bb-4019-aca3-00149e65382f",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3104,
+      "name": "MoM Lead Growth %",
+      "owner": 1873320418,
+      "locked": false,
+      "global": false,
+      "expression": "(SUM(`Leads`) - LAG(SUM(`Leads`), 1) OVER (ORDER BY `Month`)) / NULLIF(LAG(SUM(`Leads`), 1) OVER (ORDER BY `Month`), 0)",
+      "checkSum": "81094f1fd3fbb08a53941d2ab9381014cc98a1b2",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203372"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_d9ed9276-01db-447c-9547-3f2293d053e6",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3105,
+      "name": "Days Since Last Lead",
+      "owner": 1873320415,
+      "locked": false,
+      "global": false,
+      "expression": "DATEDIFF(CURRENT_DATE(), MAX(`Lead Date`))",
+      "checkSum": "ad042a7c47a3094ec2cce1ff3c5393272a4f0a44",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "32cc04af-2f21-4a3d-810e-4c356d258655"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203389"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_06e09844-1c73-4326-b4d2-f960864bfbb7",
+      "status": "VALID",
+      "dataType": "LONG"
+    },
+    {
+      "id": 3106,
+      "name": "Budget Utilization %",
+      "owner": 1873320430,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(`Spend`) / NULLIF(SUM(`Effective Budget`), 0)",
+      "checkSum": "0148355f0e9ad371981cbe0217de068d0b0d1287",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203394"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_e9c6e00f-608d-424b-89fc-68af95bd12d9",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3107,
+      "name": "Performance Band",
+      "owner": 1873320411,
+      "locked": false,
+      "global": false,
+      "expression": "CASE WHEN `Cost per Lead` IS NULL THEN 'No Spend' WHEN `Cost per Lead` <= 85 THEN 'Efficient' WHEN `Cost per Lead` <= 130 THEN 'On Plan' ELSE 'Review' END",
+      "checkSum": "b3903b8749519ca1559268d2b8e7fedfdd7428db",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203410"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_5cc330ac-63d8-4cfb-9497-9991e4dfacdd",
+      "status": "VALID",
+      "dataType": "STRING"
+    },
+    {
+      "id": 3108,
+      "name": "Dealers",
+      "owner": 1873320411,
+      "locked": false,
+      "global": false,
+      "expression": "COUNT(DISTINCT `Dealer Code`)",
+      "checkSum": "c55abc53b053c3195d88237d0a06531c2a8a7e33",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488203410"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_cdf25f07-3dc2-4e33-9d75-3a47c93574ae",
+      "status": "VALID",
+      "dataType": "LONG"
+    },
+    {
+      "id": 3109,
+      "name": "CTR",
+      "owner": 1873320431,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(`Clicks`) / NULLIF(SUM(`Impressions`), 0)",
+      "checkSum": "e3e06565b01bf8c54ce3a45a5c428d63a8ae7876",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488204102"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_7abc830e-81dc-414f-97d0-d578c1dbb130",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3110,
+      "name": "CPL (Platform)",
+      "owner": 1873320431,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(`Spend`) / NULLIF(SUM(`Platform Leads`), 0)",
+      "checkSum": "170f29f5a4f142ca726e3a7d7ac3814ecc92b067",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1488204125"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_b9083db5-c148-4e45-b289-a45852112e1f",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3111,
+      "name": "Cost per Lead (old)",
+      "owner": 1873320422,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(`Media Cost`) / SUM(`Lead Count`)",
+      "checkSum": "73c5b256a1d2ce00fecfc5488f5812a3dade58fd",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "60c53166-cb9a-4756-a4b6-2a6d93091816"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "INVALID"
+        },
+        {
+          "resource": {
+            "type": "CARD",
+            "id": "1301170440"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "INVALID"
+        }
+      ],
+      "legacyId": "calculation_19b52191-7a12-42ee-81cc-65959e62d9ad",
+      "status": "INVALID",
+      "dataType": "DOUBLE"
+    },
+    {
+      "id": 3112,
+      "name": "Lead Velocity Score",
+      "owner": 1873320422,
+      "locked": false,
+      "global": false,
+      "expression": "SUM(CASE WHEN DATEDIFF(CURRENT_DATE(), `Lead Date`) <= 7 THEN `Leads` ELSE 0 END) / NULLIF(SUM(CASE WHEN DATEDIFF(CURRENT_DATE(), `Lead Date`) <= 28 THEN `Leads` ELSE 0 END) / 4, 0)",
+      "checkSum": "ab2bb8df531ec2524f31515a24d7d669b577cf16",
+      "links": [
+        {
+          "resource": {
+            "type": "DATA_SOURCE",
+            "id": "32cc04af-2f21-4a3d-810e-4c356d258655"
+          },
+          "visible": true,
+          "active": false,
+          "valid": "VALID"
+        }
+      ],
+      "legacyId": "calculation_86488a25-13ad-4ddd-bc28-efbf73b66c0a",
+      "status": "VALID",
+      "dataType": "DOUBLE"
+    }
+  ],
+  "hasMore": false,
+  "totalHits": 12
+}

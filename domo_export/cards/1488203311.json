@@ -1,0 +1,89 @@
+{
+  "id": 1488203311,
+  "urn": "1488203311",
+  "title": "Leads by Month & Channel",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_vert_stackedbar",
+  "owners": [
+    {
+      "id": 1873320415,
+      "type": "USER",
+      "displayName": "Marcus Okafor"
+    }
+  ],
+  "created": 1657065600000,
+  "lastModified": 1704153600000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "32cc04af-2f21-4a3d-810e-4c356d258655",
+      "dataSourceName": "Lead Funnel Daily",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889321
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Lead Date",
+            "mapping": "ITEM",
+            "calendar": true
+          },
+          {
+            "column": "Leads",
+            "mapping": "VALUE",
+            "aggregation": "SUM"
+          },
+          {
+            "column": "Lead Channel",
+            "mapping": "SERIES"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [
+          {
+            "column": "Lead Channel"
+          },
+          {
+            "column": "Lead Date"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false,
+        "dateGrain": {
+          "column": "Lead Date",
+          "dateTimeElement": "MONTH"
+        }
+      }
+    },
+    "formulas": [],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Leads by Month & Channel",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_vert_stackedbar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

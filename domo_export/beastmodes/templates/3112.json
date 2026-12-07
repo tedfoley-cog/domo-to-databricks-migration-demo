@@ -1,0 +1,51 @@
+{
+  "id": 3112,
+  "name": "Lead Velocity Score",
+  "owner": 1873320422,
+  "locked": false,
+  "global": false,
+  "expression": "SUM(CASE WHEN DATEDIFF(CURRENT_DATE(), `Lead Date`) <= 7 THEN `Leads` ELSE 0 END) / NULLIF(SUM(CASE WHEN DATEDIFF(CURRENT_DATE(), `Lead Date`) <= 28 THEN `Leads` ELSE 0 END) / 4, 0)",
+  "checkSum": "ab2bb8df531ec2524f31515a24d7d669b577cf16",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "32cc04af-2f21-4a3d-810e-4c356d258655"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_86488a25-13ad-4ddd-bc28-efbf73b66c0a",
+  "created": 1705954200000,
+  "lastModified": 1729023000000,
+  "aggregated": true,
+  "analytic": false,
+  "nonAggregatedColumns": [],
+  "dataType": "DOUBLE",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Lead Date`",
+      "columnPosition": 39
+    },
+    {
+      "columnName": "`Leads`",
+      "columnPosition": 62
+    }
+  ],
+  "functions": [
+    "SUM",
+    "CASE",
+    "DATEDIFF",
+    "CURRENT_DATE",
+    "NULLIF",
+    "DOMO_OP_DIVIDE"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

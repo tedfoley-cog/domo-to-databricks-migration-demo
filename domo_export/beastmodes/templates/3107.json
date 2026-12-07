@@ -1,0 +1,55 @@
+{
+  "id": 3107,
+  "name": "Performance Band",
+  "owner": 1873320411,
+  "locked": false,
+  "global": false,
+  "expression": "CASE WHEN `Cost per Lead` IS NULL THEN 'No Spend' WHEN `Cost per Lead` <= 85 THEN 'Efficient' WHEN `Cost per Lead` <= 130 THEN 'On Plan' ELSE 'Review' END",
+  "checkSum": "b3903b8749519ca1559268d2b8e7fedfdd7428db",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1488203410"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_5cc330ac-63d8-4cfb-9497-9991e4dfacdd",
+  "created": 1717436700000,
+  "lastModified": 1731692700000,
+  "aggregated": false,
+  "analytic": false,
+  "nonAggregatedColumns": [
+    "Cost per Lead"
+  ],
+  "dataType": "STRING",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Cost per Lead`",
+      "columnPosition": 10
+    }
+  ],
+  "functions": [
+    "CASE",
+    "IS NULL",
+    "DOMO_OP_LTE"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

@@ -1,0 +1,103 @@
+{
+  "id": 1488203345,
+  "urn": "1488203345",
+  "title": "Cost per Lead by Region (Last 6 Months)",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_horiz_bar",
+  "owners": [
+    {
+      "id": 1873320415,
+      "type": "USER",
+      "displayName": "Marcus Okafor"
+    }
+  ],
+  "created": 1657065600000,
+  "lastModified": 1705190400000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889321
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Region",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_04502113-e793-4ade-a8af-fcbed126c5cd",
+            "column": "Cost per Lead",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [
+          {
+            "column": "Month",
+            "values": [
+              "2026-06"
+            ],
+            "operand": "GREAT_THAN_EQUALS_TO",
+            "dataType": "string",
+            "filterType": "COLUMN"
+          }
+        ],
+        "orderBy": [
+          {
+            "column": "Region",
+            "order": "ASCENDING"
+          }
+        ],
+        "groupBy": [
+          {
+            "column": "Region"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_04502113-e793-4ade-a8af-fcbed126c5cd",
+        "name": "Cost per Lead",
+        "formula": "SUM(`Spend`) / NULLIF(SUM(`Leads`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Cost per Lead by Region (Last 6 Months)",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_horiz_bar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

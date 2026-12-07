@@ -1,0 +1,52 @@
+{
+  "id": 3108,
+  "name": "Dealers",
+  "owner": 1873320411,
+  "locked": false,
+  "global": false,
+  "expression": "COUNT(DISTINCT `Dealer Code`)",
+  "checkSum": "c55abc53b053c3195d88237d0a06531c2a8a7e33",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1488203410"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_cdf25f07-3dc2-4e33-9d75-3a47c93574ae",
+  "created": 1717436760000,
+  "lastModified": 1736099160000,
+  "aggregated": true,
+  "analytic": false,
+  "nonAggregatedColumns": [],
+  "dataType": "LONG",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Dealer Code`",
+      "columnPosition": 15
+    }
+  ],
+  "functions": [
+    "COUNT",
+    "DISTINCT"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

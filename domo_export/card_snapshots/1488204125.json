@@ -1,0 +1,45 @@
+{
+  "cardId": 1488204125,
+  "cardTitle": "CPL — Platform Reported",
+  "pageId": 1204889377,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Region",
+      "type": "STRING"
+    },
+    {
+      "name": "CPL (Platform)",
+      "type": "DOUBLE"
+    }
+  ],
+  "rows": [
+    [
+      "Central",
+      50.7716624759168
+    ],
+    [
+      "Great Lakes",
+      50.05313749971624
+    ],
+    [
+      "Northeast",
+      50.349199343834975
+    ],
+    [
+      "Southeast",
+      50.58949221521114
+    ],
+    [
+      "Unassigned",
+      null
+    ],
+    [
+      "West",
+      49.92510422099875
+    ]
+  ]
+}

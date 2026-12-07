@@ -1,0 +1,89 @@
+{
+  "id": 1488204118,
+  "urn": "1488204118",
+  "title": "Spend by Channel by Month",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_vert_stackedbar",
+  "owners": [
+    {
+      "id": 1873320431,
+      "type": "USER",
+      "displayName": "Ethan Morrow"
+    }
+  ],
+  "created": 1659916800000,
+  "lastModified": 1711756800000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+      "dataSourceName": "Media Spend Unified Daily",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889377
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Spend Date",
+            "mapping": "ITEM",
+            "calendar": true
+          },
+          {
+            "column": "Spend",
+            "mapping": "VALUE",
+            "aggregation": "SUM"
+          },
+          {
+            "column": "Channel",
+            "mapping": "SERIES"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [
+          {
+            "column": "Channel"
+          },
+          {
+            "column": "Spend Date"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false,
+        "dateGrain": {
+          "column": "Spend Date",
+          "dateTimeElement": "MONTH"
+        }
+      }
+    },
+    "formulas": [],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Spend by Channel by Month",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_vert_stackedbar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

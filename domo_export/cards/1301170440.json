@@ -1,0 +1,94 @@
+{
+  "id": 1301170440,
+  "urn": "1301170440",
+  "title": "Lead Funnel (old logic)",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_vert_bar",
+  "owners": [
+    {
+      "id": 1873320422,
+      "type": "USER",
+      "displayName": "Rob Delacruz"
+    }
+  ],
+  "created": 1601596800000,
+  "lastModified": 1628985600000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "60c53166-cb9a-4756-a4b6-2a6d93091816",
+      "dataSourceName": "Lead Funnel Daily (OLD)",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1101230055
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Lead Date",
+            "mapping": "ITEM",
+            "calendar": true
+          },
+          {
+            "column": "Lead Count",
+            "mapping": "VALUE",
+            "aggregation": "SUM"
+          },
+          {
+            "formulaId": "calculation_19b52191-7a12-42ee-81cc-65959e62d9ad",
+            "column": "Cost per Lead (old)",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false,
+        "dateGrain": {
+          "column": "Lead Date",
+          "dateTimeElement": "WEEK"
+        }
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_19b52191-7a12-42ee-81cc-65959e62d9ad",
+        "name": "Cost per Lead (old)",
+        "formula": "SUM(`Media Cost`) / SUM(`Lead Count`)",
+        "status": "INVALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Lead Funnel (old logic)",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_vert_bar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

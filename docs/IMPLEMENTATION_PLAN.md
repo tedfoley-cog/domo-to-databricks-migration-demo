@@ -18,13 +18,13 @@ All data is synthetic.
 | Area | Contents |
 | --- | --- |
 | `domo_export/` | Instance export in Domo API response shapes: datasets + schemas, Magic ETL & MySQL DataFlow definitions, cards (KPI definitions + Beast Modes), pages, PDP, activity/execution logs, data extracts, card snapshots |
-| `databricks/` | Empty Databricks Asset Bundle (`databricks.yml`, pipeline resource, empty `transformations/`, `metric_views/`, `card_queries/`, `dashboards/`) |
-| `harness/` | Local runtime: loads extracts as raw tables, runs the pipeline with OSS `spark-pipelines`, emulates metric views for card queries, reconciles against Domo |
-| `workbench/` | Migration Workbench UI (FastAPI + React): estate inventory, dataflow DAGs, Domo page replica, reconciliation, migration waves |
-| `.agents/skills/` | Repo skills Devin follows: ETL conversion, Beast Mode translation, reconciliation, UI verification |
-| `tests/` | pytest for the harness, Playwright gauntlet for the Workbench |
+| `databricks/` | Databricks Asset Bundle with a landing (bronze) pipeline, an empty `pipelines/transformations/`, empty `metric_views/` and `dashboards/`, and `migration_map.yml` (Domo dataset/card -> gold table/widget) |
+| `migration/` | Local runtime: inventory + rationalization, runs the pipeline with OSS `spark-pipelines`, evaluates metric views / dashboard widgets with local Spark, reconciles against Domo, serves the Workbench API |
+| `workbench/` | Migration Workbench UI (React + Vite, served by `python -m migration serve`): overview, inventory, lineage, decisions, conversion, reconciliation, Domo page replicas; Playwright suite in `workbench/e2e/` |
+| `.agents/skills/` | Repo skills Devin follows: the migration runbook and the conversion guide |
+| `tests/unit/` | pytest for export parsing, rationalization, metric-view evaluation, reconciliation, decisions API |
 
-Nothing under `databricks/pipelines/*/transformations`, `metric_views/`, `card_queries/` or
+Nothing under `databricks/pipelines/transformations/` (except a placeholder), `metric_views/` or
 `dashboards/` exists yet — that is what Devin builds live.
 
 ## Live demo (what Devin does)
@@ -32,7 +32,7 @@ Nothing under `databricks/pipelines/*/transformations`, `metric_views/`, `card_q
 1. Reads the export, inventories the lineage behind the *Dealer Performance — Executive* page.
 2. Converts 4 DataFlows (3 Magic ETL, 1 MySQL with user-variable ranking) into SDP SQL
    (bronze/silver/gold), runs them locally with `spark-pipelines`.
-3. Translates the page's Beast Modes into metric view YAML (+ card queries), flags the ones that
+3. Translates the page's Beast Modes into metric view YAML, flags the ones that
    need a human decision (`FIXED`, `LAG` window, `CURRENT_DATE()`).
 4. Builds the AI/BI dashboard JSON.
 5. Runs reconciliation (dataset + card parity), fixes mismatches, opens a PR.
@@ -67,7 +67,7 @@ Nothing under `databricks/pipelines/*/transformations`, `metric_views/`, `card_q
   `legacyId: calculation_<uuid>`, `functions`, `columnPositions`, `aggregated`):
   https://www.domo.com/docs/api-reference/beast-modes/get-beast-mode-by-id and
   https://github.com/DomoApps/domo-documentation-hub/blob/main/portal/API-Reference/Product-APIs/Beast-Modes.mdx
-- Beast Mode `FIXED` functions: https://domo-support.domo.com/s/article/000005135 (FIXED Functions)
+- Beast Mode `FIXED` functions: https://www.domo.com/docs/s/article/4408174643607 (FIXED Functions); window functions `LAG(SUM(...)) OVER (ORDER BY ...)`: https://community-forums.domo.com/main/discussion/52679 and https://datacrew.space/blog/window-functions-in-domo
 - Card KPI definition (`subscriptions.main.columns[].mapping` ITEM/VALUE/SERIES, `big_number`, `charts.main.chartType`
   `badge_*`, `dateGrain`): https://jaewilson07.github.io/domolibrary/routes/card.html
 - Spark Declarative Pipelines (`spark-pipeline.yml`, `CREATE MATERIALIZED VIEW`, `spark-pipelines run`):

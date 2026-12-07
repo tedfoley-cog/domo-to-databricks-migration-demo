@@ -1,0 +1,56 @@
+{
+  "id": "f06d909c-7f9a-4950-8535-98a32a7c4219",
+  "name": "DomoStats | Activity Log",
+  "description": "DomoStats governance connector (90-day window exported to governance/activity_log.csv).",
+  "rows": null,
+  "columns": 7,
+  "schema": {
+    "columns": [
+      {
+        "type": "STRING",
+        "name": "User Name"
+      },
+      {
+        "type": "LONG",
+        "name": "User ID"
+      },
+      {
+        "type": "STRING",
+        "name": "Action"
+      },
+      {
+        "type": "STRING",
+        "name": "Object Type"
+      },
+      {
+        "type": "STRING",
+        "name": "Object ID"
+      },
+      {
+        "type": "STRING",
+        "name": "Object Name"
+      },
+      {
+        "type": "DATETIME",
+        "name": "Event Time"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320450,
+    "name": "svc-domo-migration"
+  },
+  "createdAt": "2020-09-01T12:00:00Z",
+  "updatedAt": "2026-12-01T01:10:00Z",
+  "dataCurrentAt": "2026-12-01T01:10:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "domostats",
+    "transportType": "CONNECTOR",
+    "updateMethod": "APPEND",
+    "schedule": "Daily at 1:00 AM ET"
+  },
+  "dataflowId": null,
+  "extract": null
+}

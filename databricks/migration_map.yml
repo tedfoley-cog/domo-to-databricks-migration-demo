@@ -1,0 +1,47 @@
+# Migration contract: which Domo asset is proven by which Databricks object.
+# Datasets: Domo extract (domo_export/data/<slug>.csv) vs gold table (build/spark-warehouse/<target>).
+# Cards:    Domo card snapshot (domo_export/card_snapshots/<id>.json) vs an AI/BI dashboard widget
+#           (databricks/dashboards/<dashboard>.lvdash.json, widget name).
+# Column names are compared after normalising: lower-case, '%' -> 'pct', anything else non-alphanumeric -> '_'.
+version: 1
+as_of: "2026-12-01"
+tolerance:
+  abs: 0.0001
+  rel: 1.0e-9
+
+datasets:
+  lead_funnel_daily:
+    domo_flow: 41
+    target: gold_lead_funnel_daily
+    keys: [Lead Date, Dealer Code, Lead Channel, Lead Type]
+  media_spend_unified_daily:
+    domo_flow: 44
+    target: gold_media_spend_unified_daily
+    keys: [Spend Date, Dealer Code, Channel, Platform]
+  lead_to_sale_match:
+    domo_flow: 57
+    target: gold_lead_to_sale_match
+    keys: [Deal Number]
+  dealer_scorecard_monthly:
+    domo_flow: 63
+    target: gold_dealer_scorecard_monthly
+    keys: [Dealer Code, Month]
+    # Domo ROUNDs these per row after summing doubles; a different (equally valid) summation order can move a
+    # value sitting exactly on a half-cent boundary by one unit in the last rounded place.
+    column_tolerance: {Cost per Lead: 0.010001, MoM Lead Change %: 0.000101}
+
+# Fill in dashboard + widget as each card is rebuilt. null = not migrated yet (PENDING).
+cards:
+  1488203320: {title: "Leads — November 2026", dashboard: null, widget: null}
+  1488203311: {title: "Leads by Month & Channel", dashboard: null, widget: null}
+  1488203345: {title: "Cost per Lead by Region (Last 6 Months)", dashboard: null, widget: null}
+  1488203351: {title: "Lead-to-Sale Rate by Program Tier", dashboard: null, widget: null}
+  1488203366: {title: "Region Share of Leads", dashboard: null, widget: null}
+  1488203372: {title: "MoM Lead Growth (All Dealers)", dashboard: null, widget: null}
+  1488203389: {title: "Dealers Quiet 7+ Days", dashboard: null, widget: null}
+  1488203394: {title: "Paid Spend vs Effective Budget", dashboard: null, widget: null}
+  1488203410: {title: "Performance Band Mix — Nov 2026", dashboard: null, widget: null}
+  1488204102: {title: "CTR by Platform", dashboard: null, widget: null}
+  1488204118: {title: "Spend by Channel by Month", dashboard: null, widget: null}
+  1488204125: {title: "CPL — Platform Reported", dashboard: null, widget: null}
+  1488205001: {title: "Dealer Scorecard — November 2026", dashboard: null, widget: null}

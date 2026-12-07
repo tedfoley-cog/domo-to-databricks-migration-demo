@@ -1,0 +1,145 @@
+{
+  "cardId": 1488204118,
+  "cardTitle": "Spend by Channel by Month",
+  "pageId": 1204889377,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Spend Date (Month)",
+      "type": "STRING"
+    },
+    {
+      "name": "Channel",
+      "type": "STRING"
+    },
+    {
+      "name": "Spend",
+      "type": "DOUBLE"
+    }
+  ],
+  "rows": [
+    [
+      "2025-12-01",
+      "Paid Search",
+      338099.6
+    ],
+    [
+      "2025-12-01",
+      "Paid Social",
+      145101.49
+    ],
+    [
+      "2026-01-01",
+      "Paid Search",
+      322540.26
+    ],
+    [
+      "2026-01-01",
+      "Paid Social",
+      143563.9
+    ],
+    [
+      "2026-02-01",
+      "Paid Search",
+      296301.89
+    ],
+    [
+      "2026-02-01",
+      "Paid Social",
+      131176.92
+    ],
+    [
+      "2026-03-01",
+      "Paid Search",
+      350264.53
+    ],
+    [
+      "2026-03-01",
+      "Paid Social",
+      145377.64
+    ],
+    [
+      "2026-04-01",
+      "Paid Search",
+      335363.43
+    ],
+    [
+      "2026-04-01",
+      "Paid Social",
+      140636.95
+    ],
+    [
+      "2026-05-01",
+      "Paid Search",
+      352712.73
+    ],
+    [
+      "2026-05-01",
+      "Paid Social",
+      143583.07
+    ],
+    [
+      "2026-06-01",
+      "Paid Search",
+      334741.42
+    ],
+    [
+      "2026-06-01",
+      "Paid Social",
+      142049.81
+    ],
+    [
+      "2026-07-01",
+      "Paid Search",
+      341182.19
+    ],
+    [
+      "2026-07-01",
+      "Paid Social",
+      147157.64
+    ],
+    [
+      "2026-08-01",
+      "Paid Search",
+      349917.77
+    ],
+    [
+      "2026-08-01",
+      "Paid Social",
+      143483.89
+    ],
+    [
+      "2026-09-01",
+      "Paid Search",
+      326311.69
+    ],
+    [
+      "2026-09-01",
+      "Paid Social",
+      140579.87
+    ],
+    [
+      "2026-10-01",
+      "Paid Search",
+      337695.8
+    ],
+    [
+      "2026-10-01",
+      "Paid Social",
+      145168.79
+    ],
+    [
+      "2026-11-01",
+      "Paid Search",
+      334642.35
+    ],
+    [
+      "2026-11-01",
+      "Paid Social",
+      139386.14
+    ]
+  ]
+}

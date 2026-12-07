@@ -1,0 +1,41 @@
+{
+  "id": 1204889402,
+  "title": "Dealer Scorecard — Field",
+  "description": "Field managers' monthly dealer review (PDP by region).",
+  "owners": [
+    {
+      "id": 1873320415,
+      "type": "USER",
+      "displayName": "Marcus Okafor"
+    }
+  ],
+  "parentPageId": null,
+  "locked": false,
+  "cardIds": [
+    1488205001
+  ],
+  "visibility": {
+    "userIds": [],
+    "groupIds": [
+      1310028,
+      1310035,
+      1310042,
+      1310049,
+      1310056,
+      1310014
+    ]
+  },
+  "layout": {
+    "content": [
+      {
+        "contentKey": 1,
+        "cardId": 1488205001,
+        "type": "CARD",
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 22
+      }
+    ]
+  }
+}

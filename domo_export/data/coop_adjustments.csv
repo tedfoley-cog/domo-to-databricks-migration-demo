@@ -1,0 +1,97 @@
+Dealer Code,Month,Adjustment Amount,Reason,Entered By,Entered At
+D26232,2026-01,1400.0,Model launch support,j.lindqvist@meridiandealer.example,2026-01-22T16:03:00
+D41840,2026-08,2350.0,Event surge (sales event),r.delacruz@meridiandealer.example,2026-08-16T17:18:00
+D12689,2026-04,3600.0,Budget correction,r.delacruz@meridiandealer.example,2026-04-14T18:03:00
+D41601,2026-10,2200.0,Credit - tracking outage,s.patel@meridiandealer.example,2026-10-22T19:22:00
+D14287,2026-07,3050.0,Credit - tracking outage,r.delacruz@meridiandealer.example,2026-07-23T21:04:00
+D12566,2026-11,-2600.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2026-11-18T21:27:00
+ d15374,2026-01,1475.0,Model launch support,j.lindqvist@meridiandealer.example,2026-01-17T20:44:00
+D44141,2026-11,-625.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-11-25T16:28:00
+D12689,2026-04,1775.0,Budget correction,m.okafor@meridiandealer.example,2026-04-11T17:55:00
+D48945,2026-06,3825.0,Budget correction,r.delacruz@meridiandealer.example,2026-06-17T22:03:00
+D44141,2026-11,2825.0,Model launch support,m.okafor@meridiandealer.example,2026-11-26T18:01:00
+D12689,2026-05,-2500.0,Model launch support,j.lindqvist@meridiandealer.example,2026-05-27T16:40:00
+D47769,2026-05,3700.0,OEM co-op true-up,r.delacruz@meridiandealer.example,2026-05-23T17:47:00
+D37588,2026-09,1700.0,Budget correction,s.patel@meridiandealer.example,2026-09-16T21:15:00
+D33286,2026-11,-3050.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-11-15T19:01:00
+D15374,2026-01,-2325.0,Model launch support,j.lindqvist@meridiandealer.example,2026-01-10T20:10:00
+D27532,2025-12,1975.0,OEM co-op true-up,r.delacruz@meridiandealer.example,2025-12-20T17:56:00
+D18391,2026-07,3850.0,OEM co-op true-up,j.lindqvist@meridiandealer.example,2026-07-12T17:23:00
+D47769,2026-08,2775.0,Budget correction,s.patel@meridiandealer.example,2026-08-22T22:16:00
+D30660,2026-05,-3800.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2026-05-11T21:20:00
+D35181,2026-01,-3000.0,OEM co-op true-up,s.patel@meridiandealer.example,2026-01-20T22:12:00
+D35181,2026-08,3500.0,Credit - tracking outage,r.delacruz@meridiandealer.example,2026-08-11T13:21:00
+D36456,2026-10,550.0,Budget correction,j.lindqvist@meridiandealer.example,2026-10-27T16:18:00
+D41840,2026-01,3025.0,Budget correction,m.okafor@meridiandealer.example,2026-01-19T20:48:00
+D36456,2026-11,2575.0,Model launch support,m.okafor@meridiandealer.example,2026-11-12T16:09:00
+D19076,2026-10,-3350.0,OEM co-op true-up,m.okafor@meridiandealer.example,2026-10-22T15:17:00
+D39650,2026-07,-3325.0,OEM co-op true-up,r.delacruz@meridiandealer.example,2026-07-18T13:22:00
+D27532,2026-09,1075.0,Budget correction,r.delacruz@meridiandealer.example,2026-09-22T18:28:00
+D39151,2026-01,-1875.0,Credit - tracking outage,m.okafor@meridiandealer.example,2026-01-20T17:58:00
+D46676,2026-11,1825.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2026-11-19T21:35:00
+D31875,2026-01,2650.0,Budget correction,m.okafor@meridiandealer.example,2026-01-14T15:40:00
+D33286,2026-04,3050.0,Event surge (sales event),s.patel@meridiandealer.example,2026-04-14T16:55:00
+D31684,2026-10,3475.0,Event surge (sales event),r.delacruz@meridiandealer.example,2026-10-16T14:26:00
+D17281,2026-10,-625.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-10-12T17:33:00
+D45498,2026-08,-2925.0,Budget correction,s.patel@meridiandealer.example,2026-08-20T18:32:00
+D44141,2026-03,3075.0,Model launch support,s.patel@meridiandealer.example,2026-03-14T21:22:00
+ d32291,2026-03,3900.0,Budget correction,j.lindqvist@meridiandealer.example,2026-03-24T18:12:00
+D48945,2026-07,-1150.0,Event surge (sales event),r.delacruz@meridiandealer.example,2026-07-18T13:51:00
+D31087,2026-07,3800.0,Budget correction,r.delacruz@meridiandealer.example,2026-07-12T17:37:00
+ d18391,2026-01,-4000.0,OEM co-op true-up,r.delacruz@meridiandealer.example,2026-01-25T20:34:00
+D44141,2026-04,-1825.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2026-04-22T21:05:00
+D26232,2026-10,1800.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2026-10-24T13:02:00
+D17950,2026-08,2925.0,Model launch support,m.okafor@meridiandealer.example,2026-08-27T15:01:00
+D17950,2026-05,-975.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-05-22T20:17:00
+ d35995,2026-03,2875.0,Model launch support,s.patel@meridiandealer.example,2026-03-26T21:04:00
+D17281,2026-02,2675.0,Model launch support,s.patel@meridiandealer.example,2026-02-23T16:25:00
+D16369,2026-10,-1150.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-10-20T13:56:00
+D31087,2026-06,2200.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-06-18T20:48:00
+D30660,2026-08,1775.0,Credit - tracking outage,s.patel@meridiandealer.example,2026-08-15T13:30:00
+D44141,2026-01,325.0,Budget correction,r.delacruz@meridiandealer.example,2026-01-15T22:33:00
+D16369,2026-01,2450.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-01-15T22:11:00
+D37588,2026-03,2925.0,OEM co-op true-up,j.lindqvist@meridiandealer.example,2026-03-10T18:50:00
+D35995,2026-06,-300.0,Budget correction,r.delacruz@meridiandealer.example,2026-06-11T13:23:00
+D16369,2026-09,1800.0,OEM co-op true-up,r.delacruz@meridiandealer.example,2026-09-24T18:00:00
+D33286,2026-08,325.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-08-19T16:54:00
+D45498,2026-04,1800.0,Model launch support,r.delacruz@meridiandealer.example,2026-04-19T15:50:00
+D44141,2025-12,1625.0,Budget correction,j.lindqvist@meridiandealer.example,2025-12-22T14:35:00
+D19076,2026-09,-1150.0,Model launch support,m.okafor@meridiandealer.example,2026-09-25T22:48:00
+D44877,2026-08,3325.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-08-19T20:09:00
+ d45498,2026-02,-1350.0,Event surge (sales event),r.delacruz@meridiandealer.example,2026-02-24T18:56:00
+D17950,2026-11,-1600.0,Credit - tracking outage,s.patel@meridiandealer.example,2026-11-27T16:02:00
+D32291,2026-02,3000.0,Credit - tracking outage,s.patel@meridiandealer.example,2026-02-24T14:18:00
+D46676,2026-10,-1700.0,Model launch support,s.patel@meridiandealer.example,2026-10-17T22:41:00
+D41840,2026-01,-1875.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-01-23T21:36:00
+D19821,2026-10,1825.0,OEM co-op true-up,m.okafor@meridiandealer.example,2026-10-19T13:08:00
+ d46676,2026-09,3625.0,Credit - tracking outage,r.delacruz@meridiandealer.example,2026-09-25T16:48:00
+D31684,2026-01,3950.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-01-28T21:09:00
+D19076,2026-04,3200.0,OEM co-op true-up,j.lindqvist@meridiandealer.example,2026-04-15T20:18:00
+D12566,2026-03,-1150.0,Credit - tracking outage,r.delacruz@meridiandealer.example,2026-03-12T17:46:00
+D30660,2026-09,725.0,Budget correction,s.patel@meridiandealer.example,2026-09-27T20:18:00
+D35995,2026-08,-3900.0,OEM co-op true-up,s.patel@meridiandealer.example,2026-08-14T18:52:00
+D14287,2026-02,-2250.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2026-02-17T19:37:00
+ d16369,2026-07,1500.0,Credit - tracking outage,s.patel@meridiandealer.example,2026-07-27T16:05:00
+D12566,2026-11,1050.0,Model launch support,m.okafor@meridiandealer.example,2026-11-10T15:37:00
+D37588,2026-11,1850.0,Credit - tracking outage,r.delacruz@meridiandealer.example,2026-11-26T22:57:00
+D32291,2026-11,3925.0,Model launch support,j.lindqvist@meridiandealer.example,2026-11-21T18:53:00
+D33286,2026-04,1225.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-04-23T14:39:00
+D39151,2026-02,-3650.0,Model launch support,s.patel@meridiandealer.example,2026-02-24T20:02:00
+D19821,2026-05,-2875.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2026-05-19T16:23:00
+D30660,2026-07,1500.0,OEM co-op true-up,j.lindqvist@meridiandealer.example,2026-07-25T22:55:00
+ d19821,2026-09,1375.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-09-25T19:45:00
+D19821,2026-02,-3550.0,Event surge (sales event),s.patel@meridiandealer.example,2026-02-25T18:08:00
+D17281,2026-01,3450.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-01-24T16:40:00
+D27532,2026-11,1975.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-11-24T18:58:00
+D31684,2026-03,-500.0,OEM co-op true-up,m.okafor@meridiandealer.example,2026-03-14T13:46:00
+D45498,2026-02,-1775.0,Model launch support,s.patel@meridiandealer.example,2026-02-12T19:50:00
+D33286,2026-07,3325.0,Event surge (sales event),j.lindqvist@meridiandealer.example,2026-07-18T18:06:00
+ d14287,2026-08,3575.0,Model launch support,j.lindqvist@meridiandealer.example,2026-08-22T21:03:00
+D32291,2026-01,-600.0,Event surge (sales event),r.delacruz@meridiandealer.example,2026-01-13T17:52:00
+D12689,2026-06,-1000.0,Budget correction,r.delacruz@meridiandealer.example,2026-06-17T15:31:00
+ d26232,2026-02,1650.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-02-15T17:03:00
+D46676,2026-02,1825.0,OEM co-op true-up,m.okafor@meridiandealer.example,2026-02-12T22:32:00
+D43055,2026-10,975.0,Credit - tracking outage,r.delacruz@meridiandealer.example,2026-10-18T15:31:00
+D35995,2025-12,2450.0,Credit - tracking outage,j.lindqvist@meridiandealer.example,2025-12-12T16:51:00
+D41840,2026-08,-2100.0,OEM co-op true-up,j.lindqvist@meridiandealer.example,2026-08-26T16:52:00
+ d12689,2026-07,3150.0,Event surge (sales event),m.okafor@meridiandealer.example,2026-07-12T16:11:00

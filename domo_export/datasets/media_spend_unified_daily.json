@@ -1,0 +1,65 @@
+{
+  "id": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+  "name": "Media Spend Unified Daily",
+  "description": "Output of Magic ETL 'Media Spend | Unified Daily (Prod)'.",
+  "rows": 29002,
+  "columns": 8,
+  "schema": {
+    "columns": [
+      {
+        "type": "DATE",
+        "name": "Spend Date"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer Code"
+      },
+      {
+        "type": "STRING",
+        "name": "Channel"
+      },
+      {
+        "type": "STRING",
+        "name": "Platform"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Spend"
+      },
+      {
+        "type": "LONG",
+        "name": "Impressions"
+      },
+      {
+        "type": "LONG",
+        "name": "Clicks"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Platform Leads"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320415,
+    "name": "Marcus Okafor"
+  },
+  "createdAt": "2022-04-11T17:00:00Z",
+  "updatedAt": "2026-12-01T05:31:00Z",
+  "dataCurrentAt": "2026-12-01T05:31:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "dataflow",
+    "transportType": "DATAFLOW",
+    "updateMethod": "REPLACE",
+    "schedule": "Triggered by input"
+  },
+  "dataflowId": 44,
+  "extract": {
+    "file": "data/media_spend_unified_daily.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 29002
+  }
+}

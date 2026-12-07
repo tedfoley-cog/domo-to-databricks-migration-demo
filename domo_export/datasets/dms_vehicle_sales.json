@@ -1,0 +1,73 @@
+{
+  "id": "0bf7add1-4532-4ea0-861c-b147b3e09d36",
+  "name": "DMS | Vehicle Sales (S3 feed)",
+  "description": "Nightly deal file from the dealer DMS aggregator, landed in S3 and pulled by the Amazon S3 connector.",
+  "rows": 13807,
+  "columns": 10,
+  "schema": {
+    "columns": [
+      {
+        "type": "STRING",
+        "name": "Deal Number"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer Code"
+      },
+      {
+        "type": "DATE",
+        "name": "Sale Date"
+      },
+      {
+        "type": "STRING",
+        "name": "VIN"
+      },
+      {
+        "type": "STRING",
+        "name": "New/Used"
+      },
+      {
+        "type": "STRING",
+        "name": "Model"
+      },
+      {
+        "type": "STRING",
+        "name": "Customer Email Hash"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Front Gross"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Back Gross"
+      },
+      {
+        "type": "STRING",
+        "name": "Deal Status"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320420,
+    "name": "Sanjay Patel"
+  },
+  "createdAt": "2021-05-19T13:40:00Z",
+  "updatedAt": "2026-12-01T04:41:00Z",
+  "dataCurrentAt": "2026-12-01T04:41:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "amazon-s3-advanced",
+    "transportType": "CONNECTOR",
+    "updateMethod": "REPLACE",
+    "schedule": "Daily at 4:30 AM ET"
+  },
+  "dataflowId": null,
+  "extract": {
+    "file": "data/dms_vehicle_sales.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 13807
+  }
+}

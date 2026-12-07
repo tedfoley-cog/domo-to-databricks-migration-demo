@@ -1,0 +1,14 @@
+# Lakeflow Spark Declarative Pipeline: Meridian Dealer Network dealer mart.
+# Runs locally with `spark-pipelines run` (Spark 4.1) and deploys to Databricks unchanged except for
+# the landing/ folder, which stands in for Lakeflow Connect / Auto Loader ingestion.
+name: meridian_dealer_mart
+storage: file:///${REPO_ROOT}/build/pipeline-storage
+database: default
+configuration:
+  spark.sql.session.timeZone: UTC
+  meridian.landing_dir: domo_export/data
+libraries:
+  - glob:
+      include: landing/**
+  - glob:
+      include: transformations/**

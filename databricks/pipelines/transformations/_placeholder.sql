@@ -1,0 +1,3 @@
+-- Converted Domo DataFlows go in this folder (one .sql or .py file per flow).
+-- Gold table names and grains are fixed by databricks/migration_map.yml.
+-- Delete this file once the first flow is converted.

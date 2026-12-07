@@ -1,0 +1,115 @@
+{
+  "id": 1488203389,
+  "urn": "1488203389",
+  "title": "Dealers Quiet 7+ Days",
+  "description": "Watch list for site/CRM outages.",
+  "type": "kpi",
+  "chartType": "badge_basic_table",
+  "owners": [
+    {
+      "id": 1873320415,
+      "type": "USER",
+      "displayName": "Marcus Okafor"
+    }
+  ],
+  "created": 1694995200000,
+  "lastModified": 1736208000000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "32cc04af-2f21-4a3d-810e-4c356d258655",
+      "dataSourceName": "Lead Funnel Daily",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889321
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Dealer Name",
+            "mapping": "ITEM"
+          },
+          {
+            "column": "Region",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_06e09844-1c73-4326-b4d2-f960864bfbb7",
+            "column": "Days Since Last Lead",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [
+          {
+            "formulaId": "calculation_06e09844-1c73-4326-b4d2-f960864bfbb7",
+            "column": "Days Since Last Lead",
+            "values": [
+              "7"
+            ],
+            "operand": "GREAT_THAN_EQUALS_TO",
+            "dataType": "numeric",
+            "filterType": "FORMULA"
+          }
+        ],
+        "orderBy": [
+          {
+            "formulaId": "calculation_06e09844-1c73-4326-b4d2-f960864bfbb7",
+            "order": "DESCENDING"
+          },
+          {
+            "column": "Dealer Name",
+            "order": "ASCENDING"
+          }
+        ],
+        "groupBy": [
+          {
+            "column": "Dealer Name"
+          },
+          {
+            "column": "Region"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_06e09844-1c73-4326-b4d2-f960864bfbb7",
+        "name": "Days Since Last Lead",
+        "formula": "DATEDIFF(CURRENT_DATE(), MAX(`Lead Date`))",
+        "status": "VALID",
+        "dataType": "LONG",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Dealers Quiet 7+ Days",
+    "description": "Watch list for site/CRM outages.",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_basic_table",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

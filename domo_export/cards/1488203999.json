@@ -1,0 +1,86 @@
+{
+  "id": 1488203999,
+  "urn": "1488203999",
+  "title": "Copy of Cost per Lead by Region",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_horiz_bar",
+  "owners": [
+    {
+      "id": 1873320422,
+      "type": "USER",
+      "displayName": "Rob Delacruz"
+    }
+  ],
+  "created": 1739232000000,
+  "lastModified": 1763683200000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Region",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_04502113-e793-4ade-a8af-fcbed126c5cd",
+            "column": "Cost per Lead",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [
+          {
+            "column": "Region"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_04502113-e793-4ade-a8af-fcbed126c5cd",
+        "name": "Cost per Lead",
+        "formula": "SUM(`Spend`) / NULLIF(SUM(`Leads`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Copy of Cost per Lead by Region",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_horiz_bar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}
