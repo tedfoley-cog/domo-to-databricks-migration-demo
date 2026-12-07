@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { DispositionBadge, FlagChips } from "../components/Badges";
 import { DataTable, type Column } from "../components/DataTable";
-import { DagView } from "../components/DagView";
+import { DagWithDetail } from "../components/DagView";
 import { Drawer } from "../components/Drawer";
 import {
   fmtNum, useData, type BeastModeItem, type CardItem, type DataflowItem, type DatasetItem, type Disposition, type Flag, type PageItem, type PdpItem,
@@ -127,7 +127,7 @@ export default function Inventory() {
           <KV rows={[["Owner", f.owner], ["Inputs", f.inputs.map((i) => dsName.get(i) ?? i).join(", ")], ["Outputs", f.outputs.map((i) => dsName.get(i) ?? i).join(", ")],
             ["Last run", `${f.lastRun ?? "—"} (${f.lastRunState ?? "—"})`], ["Avg duration", f.avgDurationSec ? `${f.avgDurationSec}s` : "—"],
             ["Tiles", Object.entries(f.actionTypes).map(([k, v]) => `${k}×${v}`).join(", ")]]} />
-          {raw && <DagView actions={raw.actions} />}
+          {raw && <DagWithDetail actions={raw.actions} />}
           <h4>Flags</h4><FlagChips flags={f.flags} />
           <ul className="small">{f.flags.map((x) => <li key={x.flag}><b>{x.flag}</b>: {x.note}</li>)}</ul>
           <Link to={`/conversion?flow=${f.id}`} className="btn" data-testid="open-conversion">Open in Conversion</Link>

@@ -75,6 +75,8 @@ test("inventory: tabs, filters, search, sort and DataFlow drill-down into Conver
   const drawer = page.getByTestId("drawer");
   await expect(drawer).toContainText("DataFlow 57 · MYSQL");
   await expect(drawer.getByTestId("dag-node")).toHaveCount(8);
+  await drawer.getByTestId("dag-node").filter({ hasText: "ranked_touches" }).click();
+  await expect(drawer.getByTestId("action-detail")).toContainText("@touch_rank :=");
   await page.keyboard.press("Escape");
   await expect(drawer).toBeHidden();
   await page.getByTestId("inv-table-row").filter({ hasText: "Lead-to-Sale Attribution" }).click();
@@ -158,6 +160,7 @@ test("dashboards: Domo page replicas from snapshots and Databricks toggle", asyn
   await expect(page.getByTestId("page-dashboards")).toContainText("Dealer Performance — Executive");
   await expect(page.getByTestId("dash-card")).toHaveCount(9);
   await expect(page.getByTestId("kpi-value")).toContainText("4,055");
+  await expect(page.locator(".recharts-pie-label-text").first()).toHaveText(/^(Efficient|On Plan|Review): \d+$/);
   await page.getByTestId("source-databricks").click();
   const cards = page.getByTestId("dash-card");
   for (let i = 0; i < 9; i++) {

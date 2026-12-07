@@ -1,14 +1,11 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { DispositionBadge, FlagChips, StatusBadge } from "../components/Badges";
-import { DagView } from "../components/DagView";
-import { useData, type DomoAction } from "../data";
+import { actionBody, DagView } from "../components/DagView";
+import { useData } from "../data";
 
-function actionBody(a: DomoAction): string {
-  if (a.type === "SQL" || a.statements) return (a.statements as string[] | undefined)?.join(";\n\n") ?? String(a.selectStatement ?? "");
-  const { id: _id, name: _n, type: _t, gui: _g, dependsOn: _d, ...rest } = a;
-  return JSON.stringify(rest, null, 2);
-}
+const CONVERTED_DIRS = /^databricks\/(pipelines\/transformations|metric_views|dashboards)\//;
+
 
 export default function Conversion() {
   const data = useData();
@@ -23,7 +20,7 @@ export default function Conversion() {
   const status = data.pipeline.flows.find((f) => f.table === recon?.target);
 
   const files = data.targetFiles;
-  const converted = files.filter((f) => !f.path.endsWith("README.md") && !f.path.endsWith("_placeholder.sql") && !f.path.endsWith("migration_map.yml") && !f.path.includes("/landing/") && !f.path.endsWith("spark-pipeline.yml"));
+  const converted = files.filter((f) => CONVERTED_DIRS.test(f.path) && !/(README\.md|_placeholder\.sql)$/.test(f.path));
   const [filePath, setFilePath] = useState<string | null>(null);
   const relevant = useMemo(() => (recon ? converted.filter((f) => f.content.includes(recon.target)) : []), [converted, recon]);
   const file = files.find((f) => f.path === filePath) ?? relevant[0] ?? null;

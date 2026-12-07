@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { DomoAction } from "../data";
 
 const COLORS: Record<string, string> = {
@@ -40,5 +41,27 @@ export function DagView({ actions, selected, onSelect }: { actions: DomoAction[]
         ))}
       </svg>
     </div>
+  );
+}
+
+export function actionBody(a: DomoAction): string {
+  if (a.type === "SQL" || a.statements) return (a.statements as string[] | undefined)?.join(";\n\n") ?? String(a.selectStatement ?? "");
+  const { id: _id, name: _n, type: _t, gui: _g, dependsOn: _d, ...rest } = a;
+  return JSON.stringify(rest, null, 2);
+}
+
+export function DagWithDetail({ actions }: { actions: DomoAction[] }) {
+  const [sel, setSel] = useState<string | undefined>();
+  const action = actions.find((a) => a.id === sel);
+  return (
+    <>
+      <DagView actions={actions} selected={sel} onSelect={(a) => setSel(a.id)} />
+      {action ? (
+        <div data-testid="action-detail">
+          <h4>{action.name} <span className="muted small">{action.type}</span></h4>
+          <pre className="code">{actionBody(action)}</pre>
+        </div>
+      ) : <p className="muted small">Click a tile to see its configuration.</p>}
+    </>
   );
 }

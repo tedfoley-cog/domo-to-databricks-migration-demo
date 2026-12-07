@@ -62,7 +62,7 @@ export function CardChart({ chartType, columns, rows, height = 220 }: { chartTyp
     return (
       <ResponsiveContainer width="100%" height={height}>
         <PieChart>
-          <Pie data={data} dataKey="y" nameKey="x" innerRadius="45%" outerRadius="80%" isAnimationActive={false} label={(d) => `${d.x}: ${d.y}`}>
+          <Pie data={data} dataKey="y" nameKey="x" innerRadius="45%" outerRadius="80%" isAnimationActive={false} label={(d: { name?: string; value?: number }) => `${d.name}: ${d.value}`}>
             {data.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
           </Pie>
           <Tooltip />
