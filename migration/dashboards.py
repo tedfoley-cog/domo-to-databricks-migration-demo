@@ -15,7 +15,7 @@ from typing import Any
 
 import yaml
 
-AGG = re.compile(r"^\s*(SUM|AVG|COUNT|MIN|MAX|MEASURE|ANY_VALUE|COUNT_IF|MEDIAN|PERCENTILE\w*|STDDEV\w*)\s*\(", re.I)
+AGG = re.compile(r"\b(SUM|AVG|COUNT|MIN|MAX|MEASURE|ANY_VALUE|COUNT_IF|MEDIAN|PERCENTILE\w*|STDDEV\w*)\s*\(", re.I)
 QUERY = re.compile(r"^\s*SELECT\s+(?P<select>.+?)\s+FROM\s+(?P<source>[\w.`]+)(?P<rest>.*)$", re.I | re.S)
 MEASURE_REF = re.compile(r"MEASURE\s*\(\s*(?:`(?P<q>[^`]+)`|(?P<b>[^()`]+?))\s*\)", re.I)
 QUALIFIED = re.compile(r"\b(FROM|JOIN)\s+`?\w+`?\.`?\w+`?\.`?(\w+)`?", re.I)
@@ -127,13 +127,13 @@ def rewrite_metric_view_query(sql: str, views: dict[str, MetricView]) -> str:
         items.append(f"{expr} AS {alias}" if alias else expr)
     rest = m.group("rest")
     where = re.search(r"\bWHERE\b(?P<w>.*?)(?=\bGROUP\s+BY\b|\bORDER\s+BY\b|\bLIMIT\b|$)", rest, re.I | re.S)
+    mv_filter = mv.spec.get("filter")
     if where:
-        rest = rest[: where.start("w")] + mv.substitute_fields(where.group("w")) + rest[where.end("w"):]
-    if mv.spec.get("filter"):
-        if where:
-            rest = re.sub(r"\bWHERE\b", f"WHERE ({mv.substitute_fields(mv.spec['filter'])}) AND ", rest, count=1, flags=re.I)
-        else:
-            rest = f" WHERE {mv.substitute_fields(mv.spec['filter'])} " + rest
+        w = mv.substitute_fields(where.group("w")).strip()
+        w = f" ({mv.substitute_fields(mv_filter)}) AND ({w}) " if mv_filter else f" {w} "
+        rest = rest[: where.start("w")] + w + rest[where.end("w"):]
+    elif mv_filter:
+        rest = f" WHERE {mv.substitute_fields(mv_filter)} " + rest
     return f"SELECT {', '.join(items)} FROM {mv.from_clause()}{rest}"
 
 
@@ -170,7 +170,7 @@ def widget_sql(dashboard: dict[str, Any], widget_name: str, views: dict[str, Met
     if not fields:
         return base, []
     select = ", ".join(f"{f['expression']} AS `{f['name']}`" for f in fields)
-    groups = [f["expression"] for f in fields if not AGG.match(f["expression"])]
+    groups = [f["expression"] for f in fields if not AGG.search(f["expression"])]
     sql = f"SELECT {select} FROM ({base}) AS ds"
     if not q.get("disaggregated", False) and len(groups) < len(fields):
         sql += f" GROUP BY {', '.join(groups)}" if groups else ""

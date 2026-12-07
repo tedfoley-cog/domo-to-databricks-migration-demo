@@ -41,3 +41,18 @@ def test_widget_sql_groups_non_aggregates():
     sql, names = widget_sql(board, "w", {})
     assert names == ["ch", "sum(leads)"]
     assert sql.endswith("GROUP BY `channel`")
+
+
+def test_wrapped_aggregates_are_not_grouped():
+    dash = {"datasets": [{"name": "d", "query": "SELECT * FROM t"}],
+            "pages": [{"layout": [{"widget": {"name": "w", "queries": [{"query": {"datasetName": "d", "fields": [
+                {"name": "dealer", "expression": "`dealer`"},
+                {"name": "days", "expression": "DATEDIFF(DATE'2026-12-01', MAX(`d`))"}]}}]}}]}]}
+    sql, _ = widget_sql(dash, "w", {})
+    assert sql.endswith("GROUP BY `dealer`")
+
+
+def test_metric_view_filter_wraps_or_predicates():
+    mv = MetricView("kpis", {**MV.spec, "filter": "active = true"})
+    sql = rewrite_metric_view_query("SELECT MEASURE(Leads) FROM main.mart.kpis WHERE Region = 'A' OR Region = 'B'", {"kpis": mv})
+    assert "WHERE (active = true) AND ((region) = 'A' OR (region) = 'B')" in sql
