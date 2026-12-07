@@ -42,3 +42,18 @@ def test_dataset_mismatch_is_detected(export, sandbox, tmp_path):
     assert item["missingInDatabricks"] == 1
     assert item["columnMismatches"].get("leads", 0) >= 1
     assert item["samples"]
+
+
+def test_decimal_values_use_numeric_tolerance():
+    from decimal import Decimal
+
+    assert values_equal(Decimal("22111.0500"), 22111.05, {"abs": 0.005, "rel": 0.0})
+
+
+def test_card_order_violation_respects_ties():
+    from migration.reconcile import _order_violation
+
+    snap = {"columns": [{"name": "Dealer"}, {"name": "Leads"}]}
+    card = {"definition": {"subscriptions": {"main": {"orderBy": [{"column": "Leads", "order": "DESCENDING"}]}}}}
+    assert _order_violation(snap, card, [["a", 9], ["b", 9], ["c", 3]]) is None
+    assert _order_violation(snap, card, [["c", 3], ["a", 9]]) == 1

@@ -5,6 +5,7 @@ import math
 import re
 import time
 from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +28,7 @@ def load_map(settings: Settings) -> dict[str, Any]:
 
 
 def _is_num(v: Any) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float, Decimal)) and not isinstance(v, bool)
 
 
 def _blank(v: Any) -> bool:
@@ -134,6 +135,31 @@ def _rows_sorted(rows: list[list[Any]], numeric_cols: set[int]) -> list[list[Any
     return sorted(rows, key=key)
 
 
+def _order_violation(snap: dict[str, Any], card: dict[str, Any], rows: list[Any]) -> int | None:
+    """First row index where the widget output breaks the card's column orderBy (ties are allowed)."""
+    order_by = (card.get("definition", {}).get("subscriptions", {}).get("main", {}) or {}).get("orderBy") or []
+    names = [c["name"] for c in snap["columns"]]
+    keys = [(names.index(o["column"]), o.get("order", "ASCENDING") == "DESCENDING") for o in order_by if o.get("column") in names]
+    if not keys:
+        return None
+
+    def cmp(a: list[Any], b: list[Any]) -> int:
+        for idx, desc in keys:
+            x, y = _canon(a[idx]), _canon(b[idx])
+            if x == y:
+                continue
+            if x is None or y is None:
+                return 0
+            lt = float(x) < float(y) if _is_num(x) and _is_num(y) else str(x) < str(y)
+            return (1 if lt else -1) if desc else (-1 if lt else 1)
+        return 0
+
+    for i in range(1, len(rows)):
+        if cmp(list(rows[i - 1]), list(rows[i])) > 0:
+            return i
+    return None
+
+
 def reconcile_card(card_id: int, spec: dict[str, Any], export: DomoExport, settings: Settings, tol: dict[str, float],
                    evaluator) -> dict[str, Any]:
     snap = export.snapshots[card_id]
@@ -163,6 +189,9 @@ def reconcile_card(card_id: int, spec: dict[str, Any], export: DomoExport, setti
         for j, (a, b) in enumerate(zip(dr, tr, strict=False)):
             if not values_equal(b, a, tol):
                 mismatches.append({"row": i, "column": snap["columns"][j]["name"], "domo": _jsonable(a), "databricks": _jsonable(b)})
+    order_issue = _order_violation(snap, export.cards.get(card_id) or export.cards.get(str(card_id)) or {}, rows)
+    if order_issue:
+        mismatches.append({"row": order_issue, "column": "(sort order)", "domo": "card orderBy", "databricks": "out of order"})
     result.update({"status": PASS if not mismatches else FAIL, "mismatches": mismatches[:SAMPLE_LIMIT], "mismatchCount": len(mismatches),
                    "message": "Card values match Domo." if not mismatches else f"{len(mismatches)} value(s) differ from Domo."})
     return result
