@@ -51,6 +51,13 @@ def make_handler(settings: Settings, dist: Path, repo: DecisionRepository, run: 
         return {f"{item['kind']}:{item['id']}" for item in inv.get("reviewQueue", [])}
 
     class Handler(BaseHTTPRequestHandler):
+        timeout = 15
+
+        def end_headers(self) -> None:
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Content-Security-Policy", "frame-ancestors 'none'")
+            super().end_headers()
+
         server_version = "MDNWorkbench/1.0"
 
         def log_message(self, fmt: str, *args: Any) -> None:  # quiet

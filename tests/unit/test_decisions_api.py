@@ -84,3 +84,8 @@ def test_negative_content_length_is_rejected(server):
     conn.putheader("Content-Length", "-1")
     conn.endheaders()
     assert conn.getresponse().status == 422
+
+
+def test_responses_forbid_framing(server):
+    with urllib.request.urlopen(f"{server}/api/decisions") as r:
+        assert r.headers["X-Frame-Options"] == "DENY"
