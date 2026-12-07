@@ -57,3 +57,17 @@ def test_api_round_trip(server):
     assert _req(f"{server}/api/decisions/beastMode:3103", "DELETE")[0] == 200
     assert _req(f"{server}/api/decisions")[1] == []
     assert _req(f"{server}/data/../../etc/passwd")[0] == 404
+
+
+def test_cross_origin_writes_are_rejected(server):
+    for method in ("POST", "DELETE"):
+        url = f"{server}/api/decisions" + ("/beastMode:3103" if method == "DELETE" else "")
+        req = urllib.request.Request(url, method=method, data=json.dumps(GOOD).encode(),
+                                     headers={"Content-Type": "application/json", "Origin": "https://evil.example"})
+        with pytest.raises(urllib.error.HTTPError) as err:
+            urllib.request.urlopen(req)
+        assert err.value.code == 403
+    req = urllib.request.Request(f"{server}/api/decisions", method="POST", data=b"x=1", headers={"Content-Type": "text/plain"})
+    with pytest.raises(urllib.error.HTTPError) as err:
+        urllib.request.urlopen(req)
+    assert err.value.code == 415

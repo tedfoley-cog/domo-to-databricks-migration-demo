@@ -107,7 +107,18 @@ def make_handler(settings: Settings, dist: Path, repo: DecisionRepository, run: 
                 return self._file(index)
             return self._json({"error": "UI not built; run `make workbench`"}, 503)
 
+        def _cross_origin(self) -> bool:
+            origin = self.headers.get("Origin")
+            if origin and urlparse(origin).netloc != self.headers.get("Host"):
+                self._json({"error": "Cross-origin requests are not allowed."}, HTTPStatus.FORBIDDEN)
+                return True
+            return False
+
         def do_POST(self) -> None:  # noqa: N802
+            if self._cross_origin():
+                return
+            if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+                return self._json({"error": "Content-Type must be application/json."}, HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
             path = urlparse(self.path).path
             try:
                 if path == "/api/decisions":
@@ -129,6 +140,8 @@ def make_handler(settings: Settings, dist: Path, repo: DecisionRepository, run: 
             return self._json({"error": "not found"}, 404)
 
         def do_DELETE(self) -> None:  # noqa: N802
+            if self._cross_origin():
+                return
             path = unquote(urlparse(self.path).path)
             if path.startswith("/api/decisions/"):
                 ok = repo.delete(path.removeprefix("/api/decisions/"))
