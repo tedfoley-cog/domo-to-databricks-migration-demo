@@ -120,7 +120,8 @@ export function fmtNum(v: unknown, digits = 2): string {
   if (v === null || v === undefined || v === "") return "—";
   if (typeof v === "number") {
     if (Number.isInteger(v)) return v.toLocaleString("en-US");
-    return v.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: Math.abs(v) < 1 ? Math.min(4, digits + 2) : 0 });
+    const min = Math.abs(v) < 1 ? Math.min(4, digits + 2) : 0;
+    return v.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: Math.max(digits, min) });
   }
   return String(v);
 }
