@@ -60,5 +60,5 @@ def test_metric_view_filter_wraps_or_predicates():
 
 def test_trailing_comment_in_where_does_not_swallow_clauses():
     mv = MetricView("kpis", {**MV.spec, "filter": "active = true"})
-    sql = rewrite_metric_view_query("SELECT Region, MEASURE(Leads) FROM kpis WHERE Region = 'A' -- east only\nGROUP BY Region", {"kpis": mv})
-    assert "-- east only\n) GROUP BY" in sql
+    sql = rewrite_metric_view_query("SELECT Region, MEASURE(Leads) FROM kpis WHERE Region = 'A' -- limit to east\nGROUP BY Region", {"kpis": mv})
+    assert "--" not in sql and "WHERE (active = true) AND ((region) = 'A'\n) GROUP BY" in sql
