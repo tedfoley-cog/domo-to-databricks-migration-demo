@@ -77,3 +77,18 @@ def test_card_order_resolves_formula_keys_to_their_column():
     card = {"definition": {"subscriptions": {"main": main}}}
     assert _order_violation(snap, card, [["Zeta", 12], ["Alpha", 9], ["Beta", 9]]) is None
     assert _order_violation(snap, card, [["Alpha", 9], ["Zeta", 12]]) == 1
+
+
+def test_extract_outside_export_fails(export, sandbox):
+    import copy
+
+    from migration.reconcile import reconcile_dataset
+
+    slug = next(iter(export.datasets))
+    bad = copy.deepcopy(export)
+    bad.datasets[slug]["extract"]["file"] = "../../etc/hosts"
+    tdir = sandbox.warehouse_dir / "t"
+    tdir.mkdir(parents=True)
+    (tdir / "part-0.parquet").write_bytes(b"")
+    res = reconcile_dataset(slug, {"target": "t", "keys": ["k"]}, bad, sandbox, {})
+    assert res["status"] == "FAIL" and "outside the export" in res["message"]

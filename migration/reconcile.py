@@ -79,7 +79,11 @@ def reconcile_dataset(slug: str, spec: dict[str, Any], export: DomoExport, setti
     if not table_dir.exists() or not any(table_dir.glob("*.parquet")):
         result["message"] = f"Gold table `{spec['target']}` not built yet."
         return result
-    domo = pd.read_csv(export.root / ds["extract"]["file"], keep_default_na=True, dtype=str)
+    extract = (export.root / ds["extract"]["file"]).resolve()
+    if not extract.is_relative_to(export.root.resolve()):
+        result.update({"status": FAIL, "message": f"Extract `{ds['extract']['file']}` is outside the export."})
+        return result
+    domo = pd.read_csv(extract, keep_default_na=True, dtype=str)
     target = pd.read_parquet(table_dir)
     domo.columns = [norm_col(c) for c in domo.columns]
     target.columns = [norm_col(c) for c in target.columns]
