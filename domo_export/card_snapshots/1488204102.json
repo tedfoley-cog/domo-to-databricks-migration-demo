@@ -1,0 +1,29 @@
+{
+  "cardId": 1488204102,
+  "cardTitle": "CTR by Platform",
+  "pageId": 1204889377,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Platform",
+      "type": "STRING"
+    },
+    {
+      "name": "CTR",
+      "type": "DOUBLE"
+    }
+  ],
+  "rows": [
+    [
+      "Google Ads",
+      0.051327033124820745
+    ],
+    [
+      "Meta",
+      0.011959042891238073
+    ]
+  ]
+}

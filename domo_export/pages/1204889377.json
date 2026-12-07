@@ -1,0 +1,57 @@
+{
+  "id": 1204889377,
+  "title": "Paid Media — Channel Detail",
+  "description": "Platform-level paid media performance.",
+  "owners": [
+    {
+      "id": 1873320430,
+      "type": "USER",
+      "displayName": "Kim Oyelaran"
+    }
+  ],
+  "parentPageId": null,
+  "locked": false,
+  "cardIds": [
+    1488204102,
+    1488204118,
+    1488204125
+  ],
+  "visibility": {
+    "userIds": [],
+    "groupIds": [
+      1310021,
+      1310014
+    ]
+  },
+  "layout": {
+    "content": [
+      {
+        "contentKey": 1,
+        "cardId": 1488204102,
+        "type": "CARD",
+        "x": 0,
+        "y": 0,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 2,
+        "cardId": 1488204118,
+        "type": "CARD",
+        "x": 30,
+        "y": 0,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 3,
+        "cardId": 1488204125,
+        "type": "CARD",
+        "x": 0,
+        "y": 22,
+        "width": 30,
+        "height": 22
+      }
+    ]
+  }
+}

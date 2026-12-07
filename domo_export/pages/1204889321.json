@@ -1,0 +1,117 @@
+{
+  "id": 1204889321,
+  "title": "Dealer Performance — Executive",
+  "description": "Weekly exec review. Source of truth for dealer program KPIs.",
+  "owners": [
+    {
+      "id": 1873320411,
+      "type": "USER",
+      "displayName": "Dana Whitfield"
+    }
+  ],
+  "parentPageId": null,
+  "locked": true,
+  "cardIds": [
+    1488203311,
+    1488203320,
+    1488203345,
+    1488203351,
+    1488203366,
+    1488203372,
+    1488203389,
+    1488203394,
+    1488203410
+  ],
+  "visibility": {
+    "userIds": [],
+    "groupIds": [
+      1310007,
+      1310014
+    ]
+  },
+  "layout": {
+    "content": [
+      {
+        "contentKey": 1,
+        "cardId": 1488203311,
+        "type": "CARD",
+        "x": 0,
+        "y": 0,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 2,
+        "cardId": 1488203320,
+        "type": "CARD",
+        "x": 30,
+        "y": 0,
+        "width": 20,
+        "height": 11
+      },
+      {
+        "contentKey": 3,
+        "cardId": 1488203345,
+        "type": "CARD",
+        "x": 0,
+        "y": 22,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 4,
+        "cardId": 1488203351,
+        "type": "CARD",
+        "x": 30,
+        "y": 22,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 5,
+        "cardId": 1488203366,
+        "type": "CARD",
+        "x": 0,
+        "y": 44,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 6,
+        "cardId": 1488203372,
+        "type": "CARD",
+        "x": 30,
+        "y": 44,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 7,
+        "cardId": 1488203389,
+        "type": "CARD",
+        "x": 0,
+        "y": 66,
+        "width": 60,
+        "height": 22
+      },
+      {
+        "contentKey": 8,
+        "cardId": 1488203394,
+        "type": "CARD",
+        "x": 0,
+        "y": 88,
+        "width": 30,
+        "height": 22
+      },
+      {
+        "contentKey": 9,
+        "cardId": 1488203410,
+        "type": "CARD",
+        "x": 30,
+        "y": 88,
+        "width": 30,
+        "height": 22
+      }
+    ]
+  }
+}

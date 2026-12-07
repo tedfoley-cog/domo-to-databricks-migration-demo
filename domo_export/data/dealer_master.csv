@@ -1,0 +1,43 @@
+Dealer Code,Dealer Name,Region,Zone,State,City,Program Tier,Enrolled Date,Monthly Media Budget,Active
+D31875,Redwood Automotive,Northeast,NE-1,NY,Buffalo,Premier,2024-04-08,13000.0,Y
+D39151,Three Rivers Automotive,Northeast,NE-1,NY,Buffalo,Standard,2024-01-29,4500.0,Y
+D39650,Old Mill Automotive,Northeast,NE-1,NY,Albany,Premier,2020-12-26,13250.0,Y
+D17950,Union Square Motors,Northeast,NE-1,NJ,Edison,Elite,2023-10-23,27000.0,Y
+D48945,Canyon Automotive,Northeast,NE-2,PA,Harrisburg,Elite,2022-10-11,26000.0,Y
+D47588,Bluegrass Automotive,Northeast,NE-2,MA,Worcester,Standard,2021-02-05,4500.0,Y
+D16369,Frontier Automotive,Northeast,NE-2,PA,Allentown,Standard,2024-12-19,5750.0,Y
+D12689,Capitol Auto Center,Northeast,NE-2,MA,Springfield,Standard,2024-12-20,5750.0,Y
+D12566,Summit Auto Group,Southeast,SE-1,FL,Tampa,Standard,2021-10-09,4500.0,Y
+D35995,Blue Water Auto Group,Southeast,SE-1,FL,Ocala,Standard,2022-08-26,7250.0,Y
+D33286,Crossroads Motors,Southeast,SE-1,FL,Orlando,Premier,2023-02-14,14750.0,Y
+D12149,Lakeside Motors,Southeast,SE-1,FL,Ocala,Standard,2022-02-28,6750.0,Y
+D33307,Hillcrest Auto Group,Southeast,SE-2,SC,Greenville,Premier,2021-11-27,12500.0,Y
+d15374,Granite Auto Center,Southeast,SE-2,NC,Charlotte,Elite,2020-03-10,30000.0,Y
+D31684,Mesa Verde Automotive,Southeast,SE-2,TN,Murfreesboro,Elite,2024-05-20,29750.0,Y
+D35181,Riverbend Automotive,Southeast,SE-2,TN,Murfreesboro,Premier,2024-01-11,14750.0,Y
+D45498  ,Clearwater Motor Co.,Great Lakes,GL-1,OH,Dayton,Standard,2020-06-06,3750.0,Y
+d17560,Harbor Automotive,Great Lakes,GL-1,MI,Grand Rapids,Premier,2022-02-22,12750.0,Y
+D44877,Eagle Ridge Truck & Auto,Great Lakes,GL-1,MI,Grand Rapids,Premier,2024-03-27,15250.0,Y
+D48127,Valley Auto Group,Great Lakes,GL-1,OH,Dayton,Standard,2021-02-04,7750.0,Y
+D17281  ,Lighthouse Motors,Great Lakes,GL-2,IN,Carmel,Standard,2024-02-03,6250.0,Y
+D41840,Parkway Truck & Auto,Great Lakes,GL-2,IL,Naperville,Elite,2022-06-07,28000.0,Y
+D31087,Northgate Automotive,Great Lakes,GL-2,WI,Green Bay,Premier,2022-12-28,14000.0,Y
+D10717,Pinnacle Automotive,Great Lakes,GL-2,IN,Fort Wayne,Premier,2021-03-31,9750.0,Y
+D37588,Highland Motors,Central,CE-1,TX,Plano,Standard,2022-06-28,7000.0,Y
+D26232,Cornerstone Auto Center,Central,CE-1,OK,Tulsa,Standard,2020-11-11,6250.0,Y
+D47769  ,Sterling Auto Group,Central,CE-1,OK,Tulsa,Standard,2022-05-02,3750.0,Y
+D14287,Patriot Motors,Central,CE-1,TX,Plano,Elite,2021-03-01,28750.0,Y
+D19821,Gateway Automotive,Central,CE-2,MO,Springfield,Standard,2022-01-18,6250.0,Y
+D44141,Liberty Motor Co.,Central,CE-2,NE,Omaha,Standard,2021-12-13,4750.0,Y
+D18391,Sunbelt Automotive,Central,CE-2,KS,Olathe,Standard,2021-05-16,6250.0,Y
+D19076,Ironwood Motors,Central,CE-2,NE,Omaha,Standard,2021-07-23,6500.0,Y
+D46676,Bayview Automotive,West,WE-1,AZ,Chandler,Elite,2019-01-08,23750.0,Y
+D36456,Stonebridge Truck & Auto,West,WE-1,AZ,Chandler,Elite,2023-08-09,23250.0,Y
+D39409  ,Keystone Motor Co.,West,WE-1,CA,Riverside,Premier,2023-05-25,12250.0,Y
+D27532,Prairie Auto Center,West,WE-1,CA,Fresno,Premier,2024-07-18,10000.0,Y
+D30660,Meadowbrook Auto Center,West,WE-2,CO,Littleton,Premier,2021-01-15,12750.0,Y
+D43055,Twin Oaks Automotive,West,WE-2,WA,Spokane,Standard,2020-04-30,5250.0,Y
+D41601,Heritage Motors,West,WE-2,CO,Aurora,Premier,2019-03-08,15500.0,Y
+D32291,Westfield Automotive,West,WE-2,WA,Tacoma,Premier,2024-12-16,12000.0,Y
+D12689,Capitol Auto Center,Central,CE-1,MA,Springfield,Standard,2024-12-20,4000.0,N
+D48817,Old Mill Auto Center,Great Lakes,GL-2,IN,Kokomo,Standard,2019-06-01,3500.0,N

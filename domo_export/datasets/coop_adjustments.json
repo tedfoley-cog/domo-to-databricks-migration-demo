@@ -1,0 +1,57 @@
+{
+  "id": "4ed9c64f-a9d8-483b-aa53-6c4dba315e9a",
+  "name": "Co-op Budget Adjustments (Webform)",
+  "description": "Monthly co-op true-ups keyed in by Dealer Success. Lives only in Domo.",
+  "rows": 96,
+  "columns": 6,
+  "schema": {
+    "columns": [
+      {
+        "type": "STRING",
+        "name": "Dealer Code"
+      },
+      {
+        "type": "STRING",
+        "name": "Month"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Adjustment Amount"
+      },
+      {
+        "type": "STRING",
+        "name": "Reason"
+      },
+      {
+        "type": "STRING",
+        "name": "Entered By"
+      },
+      {
+        "type": "DATETIME",
+        "name": "Entered At"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320418,
+    "name": "Jenna Lindqvist"
+  },
+  "createdAt": "2022-02-01T15:30:00Z",
+  "updatedAt": "2026-11-26T21:48:00Z",
+  "dataCurrentAt": "2026-11-26T21:48:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "webform",
+    "transportType": "WEBFORM",
+    "updateMethod": "REPLACE",
+    "schedule": "Manual"
+  },
+  "dataflowId": null,
+  "extract": {
+    "file": "data/coop_adjustments.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 96
+  }
+}

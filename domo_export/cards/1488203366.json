@@ -1,0 +1,95 @@
+{
+  "id": 1488203366,
+  "urn": "1488203366",
+  "title": "Region Share of Leads",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_vert_100pct",
+  "owners": [
+    {
+      "id": 1873320418,
+      "type": "USER",
+      "displayName": "Jenna Lindqvist"
+    }
+  ],
+  "created": 1677715200000,
+  "lastModified": 1728086400000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889321
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Month",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_72aab117-e8bb-4019-aca3-00149e65382f",
+            "column": "Share of Month Leads",
+            "mapping": "VALUE"
+          },
+          {
+            "column": "Region",
+            "mapping": "SERIES"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [
+          {
+            "column": "Region"
+          },
+          {
+            "column": "Month"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_72aab117-e8bb-4019-aca3-00149e65382f",
+        "name": "Share of Month Leads",
+        "formula": "SUM(`Leads`) / SUM(SUM(`Leads`) FIXED (BY `Month`))",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Region Share of Leads",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_vert_100pct",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

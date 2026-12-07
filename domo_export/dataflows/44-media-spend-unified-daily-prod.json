@@ -1,0 +1,468 @@
+{
+  "id": 44,
+  "name": "Media Spend | Unified Daily (Prod)",
+  "description": "Google Ads + Meta spend conformed to dealer/day/channel.",
+  "dapDataFlowId": "82020ab2-9b92-42a8-8711-087103e1a5b0",
+  "responsibleUserId": 1873320415,
+  "owner": {
+    "id": 1873320415,
+    "name": "Marcus Okafor"
+  },
+  "runState": "ENABLED",
+  "created": 1649689320000,
+  "modified": 1780425600000,
+  "engineProperties": {
+    "kettle.mode": "STRICT"
+  },
+  "inputs": [
+    {
+      "dataSourceId": "618db1b7-b3e2-4ec4-8dbb-7344e1a8c4e8",
+      "dataSourceName": "Google Ads | Campaign Performance Daily",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "8b4ed8bf-6746-44a5-b041-37c658ea36e1",
+      "dataSourceName": "Facebook Ads | Ad Insights Daily",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    }
+  ],
+  "outputs": [
+    {
+      "dataSourceId": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+      "dataSourceName": "Media Spend Unified Daily",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "executionCount": 1972,
+  "executionSuccessCount": 1954,
+  "hydrationState": "DEHYDRATED",
+  "useLegacyTriggerBehavior": false,
+  "passwordProtected": false,
+  "deleted": false,
+  "abandoned": false,
+  "neverAbandon": false,
+  "settings": {
+    "collation": "BINARY"
+  },
+  "paused": false,
+  "enabled": true,
+  "restricted": false,
+  "container": false,
+  "subsetProcessing": false,
+  "databaseType": "MAGIC",
+  "triggeredByInput": true,
+  "triggerSettings": {
+    "triggers": [
+      {
+        "title": "Trigger #1",
+        "triggerEvents": [
+          {
+            "id": "ac522136-44d3-466a-8448-eada7e522070",
+            "type": "DATASET_UPDATED",
+            "datasetId": "618db1b7-b3e2-4ec4-8dbb-7344e1a8c4e8",
+            "triggerOnDataChanged": false
+          },
+          {
+            "id": "682e8eb2-6d5f-4d56-b225-d55cab3e5d3b",
+            "type": "DATASET_UPDATED",
+            "datasetId": "8b4ed8bf-6746-44a5-b041-37c658ea36e1",
+            "triggerOnDataChanged": false
+          }
+        ],
+        "triggerConditions": []
+      }
+    ],
+    "zoneId": "America/New_York",
+    "locale": "en_US"
+  },
+  "draft": false,
+  "editable": true,
+  "numInputs": 2,
+  "numOutputs": 1,
+  "magic": true,
+  "tags": [
+    "prod",
+    "media"
+  ],
+  "actions": [
+    {
+      "type": "LoadFromVault",
+      "id": "5502492f-e7da-4a24-93a1-fd83b1cfef03",
+      "name": "Google Ads | Campaign Performance Daily",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 96
+      },
+      "dataSourceId": "618db1b7-b3e2-4ec4-8dbb-7344e1a8c4e8",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "28f02479-2f7c-4bc4-9399-52e8c5416edb",
+      "name": "Google: dealer code + spend",
+      "dependsOn": [
+        "5502492f-e7da-4a24-93a1-fd83b1cfef03"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 96
+      },
+      "expressions": [
+        {
+          "expression": "UPPER(TRIM(SUBSTRING_INDEX(`Campaign Name`, '|', 1)))",
+          "fieldName": "Dealer Code",
+          "settings": null
+        },
+        {
+          "expression": "ROUND(`Cost Micros` / 1000000, 2)",
+          "fieldName": "Spend",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "Constant",
+      "id": "295e9185-5ae5-4d3f-8c15-3db6be3c6149",
+      "name": "Google: channel",
+      "dependsOn": [
+        "28f02479-2f7c-4bc4-9399-52e8c5416edb"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 96
+      },
+      "fields": [
+        {
+          "expr": null,
+          "name": "Channel",
+          "type": "STRING",
+          "value": "Paid Search"
+        },
+        {
+          "expr": null,
+          "name": "Platform",
+          "type": "STRING",
+          "value": "Google Ads"
+        }
+      ]
+    },
+    {
+      "type": "SelectValues",
+      "id": "7539b06b-c3e1-4626-bbf4-08d3cbff181c",
+      "name": "Google: conform columns",
+      "dependsOn": [
+        "295e9185-5ae5-4d3f-8c15-3db6be3c6149"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 432,
+        "y": 96
+      },
+      "fields": [
+        {
+          "name": "Date",
+          "rename": "Spend Date",
+          "remove": false
+        },
+        {
+          "name": "Dealer Code",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Channel",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Platform",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Spend",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Impressions",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Clicks",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Conversions",
+          "rename": "Platform Leads",
+          "remove": false
+        }
+      ]
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "0690b203-2442-4db1-b657-43e6cda52fb8",
+      "name": "Facebook Ads | Ad Insights Daily",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 264
+      },
+      "dataSourceId": "8b4ed8bf-6746-44a5-b041-37c658ea36e1",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "d12e3595-1fad-4cf6-9fc5-64cb3bd40b30",
+      "name": "Meta: dealer code",
+      "dependsOn": [
+        "0690b203-2442-4db1-b657-43e6cda52fb8"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 264
+      },
+      "expressions": [
+        {
+          "expression": "UPPER(TRIM(SUBSTRING_INDEX(`Campaign Name`, '_', 1)))",
+          "fieldName": "Dealer Code",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "Constant",
+      "id": "f416e69b-49d5-4b69-b457-67fc519904b0",
+      "name": "Meta: channel",
+      "dependsOn": [
+        "d12e3595-1fad-4cf6-9fc5-64cb3bd40b30"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 264
+      },
+      "fields": [
+        {
+          "expr": null,
+          "name": "Channel",
+          "type": "STRING",
+          "value": "Paid Social"
+        },
+        {
+          "expr": null,
+          "name": "Platform",
+          "type": "STRING",
+          "value": "Meta"
+        }
+      ]
+    },
+    {
+      "type": "SelectValues",
+      "id": "5bd18283-7d85-4b24-80a5-78c10a11feb8",
+      "name": "Meta: conform columns",
+      "dependsOn": [
+        "f416e69b-49d5-4b69-b457-67fc519904b0"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 432,
+        "y": 264
+      },
+      "fields": [
+        {
+          "name": "Date Start",
+          "rename": "Spend Date",
+          "remove": false
+        },
+        {
+          "name": "Dealer Code",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Channel",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Platform",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Spend",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Impressions",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Link Clicks",
+          "rename": "Clicks",
+          "remove": false
+        },
+        {
+          "name": "Leads",
+          "rename": "Platform Leads",
+          "remove": false
+        }
+      ]
+    },
+    {
+      "type": "UnionAll",
+      "id": "e3418ef8-78ed-4b37-85c4-1df7ee345c6f",
+      "name": "Append platforms",
+      "dependsOn": [
+        "7539b06b-c3e1-4626-bbf4-08d3cbff181c",
+        "5bd18283-7d85-4b24-80a5-78c10a11feb8"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 564,
+        "y": 180
+      },
+      "inputs": [
+        "7539b06b-c3e1-4626-bbf4-08d3cbff181c",
+        "5bd18283-7d85-4b24-80a5-78c10a11feb8"
+      ],
+      "schemaSource": "ALL"
+    },
+    {
+      "type": "GroupBy",
+      "id": "5aebe51d-d1af-40ca-9b1d-325143d88ed6",
+      "name": "Daily spend by dealer",
+      "dependsOn": [
+        "e3418ef8-78ed-4b37-85c4-1df7ee345c6f"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 696,
+        "y": 180
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Spend Date"
+        },
+        {
+          "name": "Dealer Code"
+        },
+        {
+          "name": "Channel"
+        },
+        {
+          "name": "Platform"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Spend",
+          "settings": null,
+          "source": "Spend",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Impressions",
+          "settings": null,
+          "source": "Impressions",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Clicks",
+          "settings": null,
+          "source": "Clicks",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Platform Leads",
+          "settings": null,
+          "source": "Platform Leads",
+          "type": "SUM",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "PublishToVault",
+      "id": "e0d57862-11a6-45c2-b201-9a7126dd3e09",
+      "name": "Media Spend Unified Daily",
+      "dependsOn": [
+        "5aebe51d-d1af-40ca-9b1d-325143d88ed6"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 828,
+        "y": 180
+      },
+      "dataSource": {
+        "guid": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+        "name": "Media Spend Unified Daily",
+        "type": "DataFlow"
+      },
+      "partitioned": false,
+      "schemaSource": "DATAFLOW",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "lastExecution": {
+    "id": 924000,
+    "beginTime": 1796103600000,
+    "endTime": 1796103739000,
+    "state": "SUCCESS",
+    "totalRowsRead": 46590,
+    "totalRowsWritten": 29002
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1310007,
+    "name": "Executives",
+    "memberCount": 1
+  },
+  {
+    "id": 1310014,
+    "name": "BI Developers",
+    "memberCount": 4
+  },
+  {
+    "id": 1310021,
+    "name": "Paid Media",
+    "memberCount": 2
+  },
+  {
+    "id": 1310028,
+    "name": "Field - Great Lakes",
+    "memberCount": 1
+  },
+  {
+    "id": 1310035,
+    "name": "Field - West",
+    "memberCount": 1
+  },
+  {
+    "id": 1310042,
+    "name": "Field - Northeast",
+    "memberCount": 1
+  },
+  {
+    "id": 1310049,
+    "name": "Field - Southeast",
+    "memberCount": 1
+  },
+  {
+    "id": 1310056,
+    "name": "Field - Central",
+    "memberCount": 1
+  },
+  {
+    "id": 1310063,
+    "name": "Administrators",
+    "memberCount": 1
+  }
+]

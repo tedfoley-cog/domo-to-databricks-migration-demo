@@ -1,0 +1,53 @@
+{
+  "id": 3105,
+  "name": "Days Since Last Lead",
+  "owner": 1873320415,
+  "locked": false,
+  "global": false,
+  "expression": "DATEDIFF(CURRENT_DATE(), MAX(`Lead Date`))",
+  "checkSum": "ad042a7c47a3094ec2cce1ff3c5393272a4f0a44",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "32cc04af-2f21-4a3d-810e-4c356d258655"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1488203389"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_06e09844-1c73-4326-b4d2-f960864bfbb7",
+  "created": 1695042000000,
+  "lastModified": 1710334800000,
+  "aggregated": true,
+  "analytic": false,
+  "nonAggregatedColumns": [],
+  "dataType": "LONG",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Lead Date`",
+      "columnPosition": 29
+    }
+  ],
+  "functions": [
+    "DATEDIFF",
+    "CURRENT_DATE",
+    "MAX"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

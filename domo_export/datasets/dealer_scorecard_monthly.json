@@ -1,0 +1,241 @@
+{
+  "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+  "name": "Dealer Scorecard Monthly",
+  "description": "Output of Magic ETL 'Dealer Scorecard | Monthly (Prod)'. Grain: dealer x month.",
+  "rows": 492,
+  "columns": 23,
+  "schema": {
+    "columns": [
+      {
+        "type": "STRING",
+        "name": "Dealer Code"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer Name"
+      },
+      {
+        "type": "STRING",
+        "name": "Region"
+      },
+      {
+        "type": "STRING",
+        "name": "Program Tier"
+      },
+      {
+        "type": "STRING",
+        "name": "Month"
+      },
+      {
+        "type": "LONG",
+        "name": "Leads"
+      },
+      {
+        "type": "LONG",
+        "name": "Converted Leads"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Spend"
+      },
+      {
+        "type": "LONG",
+        "name": "Impressions"
+      },
+      {
+        "type": "LONG",
+        "name": "Clicks"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Platform Leads"
+      },
+      {
+        "type": "LONG",
+        "name": "Matched Sales"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Attributed Gross"
+      },
+      {
+        "type": "LONG",
+        "name": "Sessions"
+      },
+      {
+        "type": "LONG",
+        "name": "Key Events"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Co-op Adjustment"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Monthly Media Budget"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Effective Budget"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Cost per Lead"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Lead to Sale Rate"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Session to Lead Rate"
+      },
+      {
+        "type": "LONG",
+        "name": "Prior Month Leads"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "MoM Lead Change %"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320415,
+    "name": "Marcus Okafor"
+  },
+  "createdAt": "2022-06-20T17:00:00Z",
+  "updatedAt": "2026-12-01T06:25:00Z",
+  "dataCurrentAt": "2026-12-01T06:25:00Z",
+  "pdpEnabled": true,
+  "policies": [
+    {
+      "id": 9100,
+      "type": "user",
+      "name": "Region - Great Lakes",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Great Lakes"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310028
+      ]
+    },
+    {
+      "id": 9101,
+      "type": "user",
+      "name": "Region - West",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "West"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310035
+      ]
+    },
+    {
+      "id": 9102,
+      "type": "user",
+      "name": "Region - Northeast",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Northeast"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310042
+      ]
+    },
+    {
+      "id": 9103,
+      "type": "user",
+      "name": "Region - Southeast",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Southeast"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310049
+      ]
+    },
+    {
+      "id": 9104,
+      "type": "user",
+      "name": "Region - Central",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Central"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310056
+      ]
+    },
+    {
+      "id": 9105,
+      "type": "user",
+      "name": "All Rows - HQ",
+      "filters": [],
+      "users": [],
+      "groups": [
+        1310007,
+        1310014,
+        1310021
+      ]
+    },
+    {
+      "id": 9106,
+      "type": "system",
+      "name": "All Rows",
+      "filters": [],
+      "users": [],
+      "groups": []
+    }
+  ],
+  "stream": {
+    "dataProviderType": "dataflow",
+    "transportType": "DATAFLOW",
+    "updateMethod": "REPLACE",
+    "schedule": "Triggered by input"
+  },
+  "dataflowId": 63,
+  "extract": {
+    "file": "data/dealer_scorecard_monthly.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 492
+  }
+}

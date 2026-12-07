@@ -1,0 +1,61 @@
+{
+  "id": "2382d326-db5b-4140-b3c4-6dce5759a20a",
+  "name": "GA4 | Dealer Site Sessions Daily",
+  "description": "GA4 property rollup, dimension customEvent:dealer_code mapped to dealerCode.",
+  "rows": 87381,
+  "columns": 7,
+  "schema": {
+    "columns": [
+      {
+        "type": "DATE",
+        "name": "date"
+      },
+      {
+        "type": "STRING",
+        "name": "dealerCode"
+      },
+      {
+        "type": "STRING",
+        "name": "sessionDefaultChannelGroup"
+      },
+      {
+        "type": "LONG",
+        "name": "sessions"
+      },
+      {
+        "type": "LONG",
+        "name": "engagedSessions"
+      },
+      {
+        "type": "LONG",
+        "name": "keyEvents"
+      },
+      {
+        "type": "LONG",
+        "name": "screenPageViews"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320418,
+    "name": "Jenna Lindqvist"
+  },
+  "createdAt": "2023-07-03T18:25:00Z",
+  "updatedAt": "2026-12-01T05:22:00Z",
+  "dataCurrentAt": "2026-12-01T05:22:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "google-analytics-4",
+    "transportType": "CONNECTOR",
+    "updateMethod": "APPEND",
+    "schedule": "Daily at 5:15 AM ET"
+  },
+  "dataflowId": null,
+  "extract": {
+    "file": "data/ga4_sessions.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 87381
+  }
+}

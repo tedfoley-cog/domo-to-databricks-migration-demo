@@ -1,0 +1,93 @@
+{
+  "id": 1488203372,
+  "urn": "1488203372",
+  "title": "MoM Lead Growth (All Dealers)",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_line",
+  "owners": [
+    {
+      "id": 1873320418,
+      "type": "USER",
+      "displayName": "Jenna Lindqvist"
+    }
+  ],
+  "created": 1707696000000,
+  "lastModified": 1737590400000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889321
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Month",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_d9ed9276-01db-447c-9547-3f2293d053e6",
+            "column": "MoM Lead Growth %",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [],
+        "orderBy": [
+          {
+            "column": "Month",
+            "order": "ASCENDING"
+          }
+        ],
+        "groupBy": [
+          {
+            "column": "Month"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_d9ed9276-01db-447c-9547-3f2293d053e6",
+        "name": "MoM Lead Growth %",
+        "formula": "(SUM(`Leads`) - LAG(SUM(`Leads`), 1) OVER (ORDER BY `Month`)) / NULLIF(LAG(SUM(`Leads`), 1) OVER (ORDER BY `Month`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "MoM Lead Growth (All Dealers)",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_line",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

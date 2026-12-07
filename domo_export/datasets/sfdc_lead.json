@@ -1,0 +1,81 @@
+{
+  "id": "515c8333-3a04-4486-ba63-376f81227b4f",
+  "name": "SFDC | Lead",
+  "description": "Salesforce Lead object (Dealer CRM). CreatedDate is UTC. Booleans arrive as 'true'/'false' strings.",
+  "rows": 50521,
+  "columns": 12,
+  "schema": {
+    "columns": [
+      {
+        "type": "STRING",
+        "name": "Id"
+      },
+      {
+        "type": "DATETIME",
+        "name": "CreatedDate"
+      },
+      {
+        "type": "DATETIME",
+        "name": "LastModifiedDate"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer_Code__c"
+      },
+      {
+        "type": "STRING",
+        "name": "LeadSource"
+      },
+      {
+        "type": "STRING",
+        "name": "Lead_Type__c"
+      },
+      {
+        "type": "STRING",
+        "name": "Vehicle_Model__c"
+      },
+      {
+        "type": "STRING",
+        "name": "Status"
+      },
+      {
+        "type": "STRING",
+        "name": "Is_Test__c"
+      },
+      {
+        "type": "STRING",
+        "name": "Duplicate_Flag__c"
+      },
+      {
+        "type": "STRING",
+        "name": "Email_Hash__c"
+      },
+      {
+        "type": "STRING",
+        "name": "Trade_In__c"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320420,
+    "name": "Sanjay Patel"
+  },
+  "createdAt": "2021-03-08T15:02:00Z",
+  "updatedAt": "2026-12-01T06:00:00Z",
+  "dataCurrentAt": "2026-12-01T06:00:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "salesforce",
+    "transportType": "CONNECTOR",
+    "updateMethod": "REPLACE",
+    "schedule": "Every hour, 6 AM - 10 PM ET"
+  },
+  "dataflowId": null,
+  "extract": {
+    "file": "data/sfdc_lead.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 50521
+  }
+}

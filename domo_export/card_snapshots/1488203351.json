@@ -1,0 +1,37 @@
+{
+  "cardId": 1488203351,
+  "cardTitle": "Lead-to-Sale Rate by Program Tier",
+  "pageId": 1204889321,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Program Tier",
+      "type": "STRING"
+    },
+    {
+      "name": "Lead to Sale %",
+      "type": "DOUBLE"
+    }
+  ],
+  "rows": [
+    [
+      "Elite",
+      0.09117805271651426
+    ],
+    [
+      "Premier",
+      0.0874959367212049
+    ],
+    [
+      "Standard",
+      0.08659075458871517
+    ],
+    [
+      "Unenrolled",
+      0.030303030303030304
+    ]
+  ]
+}

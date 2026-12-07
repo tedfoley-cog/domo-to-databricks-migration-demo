@@ -1,0 +1,59 @@
+{
+  "id": 3104,
+  "name": "MoM Lead Growth %",
+  "owner": 1873320418,
+  "locked": false,
+  "global": false,
+  "expression": "(SUM(`Leads`) - LAG(SUM(`Leads`), 1) OVER (ORDER BY `Month`)) / NULLIF(LAG(SUM(`Leads`), 1) OVER (ORDER BY `Month`), 0)",
+  "checkSum": "81094f1fd3fbb08a53941d2ab9381014cc98a1b2",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1488203372"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_d9ed9276-01db-447c-9547-3f2293d053e6",
+  "created": 1707755400000,
+  "lastModified": 1733502600000,
+  "aggregated": true,
+  "analytic": true,
+  "nonAggregatedColumns": [],
+  "dataType": "DOUBLE",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Leads`",
+      "columnPosition": 5
+    },
+    {
+      "columnName": "`Month`",
+      "columnPosition": 52
+    }
+  ],
+  "functions": [
+    "SUM",
+    "LAG",
+    "NULLIF",
+    "DOMO_OP_SUBTRACT",
+    "DOMO_OP_DIVIDE"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

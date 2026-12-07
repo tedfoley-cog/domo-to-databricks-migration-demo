@@ -1,0 +1,506 @@
+{
+  "id": 41,
+  "name": "Lead Funnel | Daily (Prod)",
+  "description": "Daily lead counts by dealer, channel and lead type. Feeds Executive + Field pages.",
+  "dapDataFlowId": "06162320-1d3b-4278-b464-197de5d63b6b",
+  "responsibleUserId": 1873320415,
+  "owner": {
+    "id": 1873320415,
+    "name": "Marcus Okafor"
+  },
+  "runState": "ENABLED",
+  "created": 1649090460000,
+  "modified": 1788962580000,
+  "engineProperties": {
+    "kettle.mode": "STRICT"
+  },
+  "inputs": [
+    {
+      "dataSourceId": "515c8333-3a04-4486-ba63-376f81227b4f",
+      "dataSourceName": "SFDC | Lead",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "7a60d95a-27dc-4389-b3a4-1c23741b4592",
+      "dataSourceName": "Dealer Master (Google Sheet)",
+      "executeFlowWhenUpdated": false,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    }
+  ],
+  "outputs": [
+    {
+      "dataSourceId": "32cc04af-2f21-4a3d-810e-4c356d258655",
+      "dataSourceName": "Lead Funnel Daily",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "executionCount": 1933,
+  "executionSuccessCount": 1915,
+  "hydrationState": "DEHYDRATED",
+  "useLegacyTriggerBehavior": false,
+  "passwordProtected": false,
+  "deleted": false,
+  "abandoned": false,
+  "neverAbandon": false,
+  "settings": {
+    "collation": "BINARY"
+  },
+  "paused": false,
+  "enabled": true,
+  "restricted": false,
+  "container": false,
+  "subsetProcessing": false,
+  "databaseType": "MAGIC",
+  "triggeredByInput": true,
+  "triggerSettings": {
+    "triggers": [
+      {
+        "title": "Trigger #1",
+        "triggerEvents": [
+          {
+            "id": "41ac5863-a62d-40aa-ad8a-ce2060ca02a6",
+            "type": "DATASET_UPDATED",
+            "datasetId": "515c8333-3a04-4486-ba63-376f81227b4f",
+            "triggerOnDataChanged": false
+          }
+        ],
+        "triggerConditions": []
+      }
+    ],
+    "zoneId": "America/New_York",
+    "locale": "en_US"
+  },
+  "draft": false,
+  "editable": true,
+  "numInputs": 2,
+  "numOutputs": 1,
+  "magic": true,
+  "tags": [
+    "prod",
+    "exec"
+  ],
+  "actions": [
+    {
+      "type": "LoadFromVault",
+      "id": "3c59b28b-71f3-457a-90fb-9e94e79dbec8",
+      "name": "SFDC | Lead",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 96
+      },
+      "dataSourceId": "515c8333-3a04-4486-ba63-376f81227b4f",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "Filter",
+      "id": "02ab102b-b964-43ce-a9a9-3a52620140db",
+      "name": "Exclude test + duplicate leads",
+      "dependsOn": [
+        "3c59b28b-71f3-457a-90fb-9e94e79dbec8"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 96
+      },
+      "filterList": [
+        {
+          "andFilterList": [
+            {
+              "andFilterList": [],
+              "expression": null,
+              "leftField": "Duplicate_Flag__c",
+              "operator": "EQ",
+              "rightExpr": null,
+              "rightField": null,
+              "rightValue": {
+                "type": "STRING",
+                "value": "false"
+              }
+            }
+          ],
+          "expression": null,
+          "leftField": "Is_Test__c",
+          "operator": "EQ",
+          "rightExpr": null,
+          "rightField": null,
+          "rightValue": {
+            "type": "STRING",
+            "value": "false"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "3409defb-e13f-4315-bc12-87dc854b447e",
+      "name": "Derive lead fields",
+      "dependsOn": [
+        "02ab102b-b964-43ce-a9a9-3a52620140db"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 96
+      },
+      "expressions": [
+        {
+          "expression": "DATE(CONVERT_TZ(`CreatedDate`, 'UTC', 'America/New_York'))",
+          "fieldName": "Lead Date",
+          "settings": null
+        },
+        {
+          "expression": "UPPER(TRIM(`Dealer_Code__c`))",
+          "fieldName": "Dealer Code",
+          "settings": null
+        },
+        {
+          "expression": "CASE WHEN `LeadSource` LIKE 'Third Party%' THEN 'Third Party' WHEN `LeadSource` IN ('Dealer Website', 'OEM Website', 'Chat') THEN 'Digital Retail' WHEN `LeadSource` = 'Facebook Lead Ad' THEN 'Paid Social' WHEN `LeadSource` = 'Phone' THEN 'Phone' ELSE 'Other' END",
+          "fieldName": "Lead Channel",
+          "settings": null
+        },
+        {
+          "expression": "CASE WHEN `Status` = 'Converted' THEN 1 ELSE 0 END",
+          "fieldName": "Is Converted",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "ae302952-a148-4680-b3c9-83c1cfe9af7a",
+      "name": "Dealer Master (Google Sheet)",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 264
+      },
+      "dataSourceId": "7a60d95a-27dc-4389-b3a4-1c23741b4592",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "9bbaf034-90ca-4c86-ab61-7203230f9eb4",
+      "name": "Clean dealer code",
+      "dependsOn": [
+        "ae302952-a148-4680-b3c9-83c1cfe9af7a"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 264
+      },
+      "expressions": [
+        {
+          "expression": "UPPER(TRIM(`Dealer Code`))",
+          "fieldName": "Dealer Code",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "Filter",
+      "id": "5c65ecf2-73ca-4ff1-b9d9-031bf0ee4222",
+      "name": "Active dealers only",
+      "dependsOn": [
+        "9bbaf034-90ca-4c86-ab61-7203230f9eb4"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 264
+      },
+      "filterList": [
+        {
+          "andFilterList": [],
+          "expression": null,
+          "leftField": "Active",
+          "operator": "EQ",
+          "rightExpr": null,
+          "rightField": null,
+          "rightValue": {
+            "type": "STRING",
+            "value": "Y"
+          }
+        }
+      ]
+    },
+    {
+      "type": "SelectValues",
+      "id": "846e98d3-5f91-4bc5-8b1d-6b7e17db9cbd",
+      "name": "Dealer attributes",
+      "dependsOn": [
+        "5c65ecf2-73ca-4ff1-b9d9-031bf0ee4222"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 432,
+        "y": 264
+      },
+      "fields": [
+        {
+          "name": "Dealer Code",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Dealer Name",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Region",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Program Tier",
+          "rename": null,
+          "remove": false
+        }
+      ]
+    },
+    {
+      "type": "MergeJoin",
+      "id": "406f614a-c05a-4e7f-a307-a0a41334ba27",
+      "name": "Join dealer attributes",
+      "dependsOn": [
+        "3409defb-e13f-4315-bc12-87dc854b447e",
+        "846e98d3-5f91-4bc5-8b1d-6b7e17db9cbd"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 564,
+        "y": 168
+      },
+      "joinType": "LEFT OUTER",
+      "keys1": [
+        "Dealer Code"
+      ],
+      "keys2": [
+        "Dealer Code"
+      ],
+      "step1": "3409defb-e13f-4315-bc12-87dc854b447e",
+      "step2": "846e98d3-5f91-4bc5-8b1d-6b7e17db9cbd",
+      "schemaModification2": [
+        {
+          "name": "Dealer Code",
+          "remove": true,
+          "rename": ""
+        }
+      ]
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "effb2d16-1dd7-46f8-9430-5316cefda045",
+      "name": "Default unmatched dealers",
+      "dependsOn": [
+        "406f614a-c05a-4e7f-a307-a0a41334ba27"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 696,
+        "y": 168
+      },
+      "expressions": [
+        {
+          "expression": "IFNULL(`Region`, 'Unassigned')",
+          "fieldName": "Region",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Program Tier`, 'Unenrolled')",
+          "fieldName": "Program Tier",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Dealer Name`, CONCAT('Unknown (', `Dealer Code`, ')'))",
+          "fieldName": "Dealer Name",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "GroupBy",
+      "id": "d6c253dc-83d0-42cf-b882-be2569d75a95",
+      "name": "Daily lead counts",
+      "dependsOn": [
+        "effb2d16-1dd7-46f8-9430-5316cefda045"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 828,
+        "y": 168
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Lead Date"
+        },
+        {
+          "name": "Dealer Code"
+        },
+        {
+          "name": "Dealer Name"
+        },
+        {
+          "name": "Region"
+        },
+        {
+          "name": "Program Tier"
+        },
+        {
+          "name": "Lead Channel"
+        },
+        {
+          "name": "Lead_Type__c"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Leads",
+          "settings": null,
+          "source": "Id",
+          "type": "COUNT_ALL",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Converted Leads",
+          "settings": null,
+          "source": "Is Converted",
+          "type": "SUM",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "SelectValues",
+      "id": "23df6b98-1817-4f37-bdf8-bc9bcc32d80b",
+      "name": "Rename lead type",
+      "dependsOn": [
+        "d6c253dc-83d0-42cf-b882-be2569d75a95"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 960,
+        "y": 168
+      },
+      "fields": [
+        {
+          "name": "Lead Date",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Dealer Code",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Dealer Name",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Region",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Program Tier",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Lead Channel",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Lead_Type__c",
+          "rename": "Lead Type",
+          "remove": false
+        },
+        {
+          "name": "Leads",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Converted Leads",
+          "rename": null,
+          "remove": false
+        }
+      ]
+    },
+    {
+      "type": "PublishToVault",
+      "id": "0782aa98-c227-4a5e-9ba9-a05705bffb76",
+      "name": "Lead Funnel Daily",
+      "dependsOn": [
+        "23df6b98-1817-4f37-bdf8-bc9bcc32d80b"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 1092,
+        "y": 168
+      },
+      "dataSource": {
+        "guid": "32cc04af-2f21-4a3d-810e-4c356d258655",
+        "name": "Lead Funnel Daily",
+        "type": "DataFlow"
+      },
+      "partitioned": false,
+      "schemaSource": "DATAFLOW",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "lastExecution": {
+    "id": 921000,
+    "beginTime": 1796104800000,
+    "endTime": 1796104972000,
+    "state": "SUCCESS",
+    "totalRowsRead": 50563,
+    "totalRowsWritten": 36471
+  }
+}

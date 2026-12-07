@@ -1,0 +1,30 @@
+# Databricks Asset Bundle for the migrated Meridian Dealer Network marketing mart.
+# Locally the same pipeline runs with OSS `spark-pipelines` (see migration/pipeline.py); nothing here is
+# deployed during the demo.
+bundle:
+  name: meridian-dealer-mart
+
+variables:
+  catalog: {default: main}
+  schema: {default: meridian_dealer_mart}
+  landing_volume: {default: /Volumes/main/meridian_landing/domo_export/data}
+
+resources:
+  pipelines:
+    dealer_mart:
+      name: meridian-dealer-mart-${bundle.target}
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      configuration:
+        meridian.landing_dir: ${var.landing_volume}
+      libraries:
+        - glob: {include: pipelines/landing/**}
+        - glob: {include: pipelines/transformations/**}
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production

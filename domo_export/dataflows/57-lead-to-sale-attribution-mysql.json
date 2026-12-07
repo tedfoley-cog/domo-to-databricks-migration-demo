@@ -1,0 +1,232 @@
+{
+  "id": 57,
+  "name": "Lead-to-Sale Attribution (MySQL)",
+  "description": "Last-touch attribution of DMS deals to CRM leads (same dealer + hashed email, <= 90 days). MySQL 5.6 engine.",
+  "dapDataFlowId": "7a83d098-0d2d-4de4-8a0a-2624b4d24691",
+  "responsibleUserId": 1873320420,
+  "owner": {
+    "id": 1873320420,
+    "name": "Sanjay Patel"
+  },
+  "runState": "ENABLED",
+  "created": 1630350720000,
+  "modified": 1762294020000,
+  "engineProperties": {},
+  "inputs": [
+    {
+      "dataSourceId": "515c8333-3a04-4486-ba63-376f81227b4f",
+      "dataSourceName": "SFDC | Lead",
+      "executeFlowWhenUpdated": false,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "0bf7add1-4532-4ea0-861c-b147b3e09d36",
+      "dataSourceName": "DMS | Vehicle Sales (S3 feed)",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    }
+  ],
+  "outputs": [
+    {
+      "dataSourceId": "19942b32-6b18-4e63-8bc6-62358fc88f72",
+      "dataSourceName": "Lead to Sale Match",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "executionCount": 2141,
+  "executionSuccessCount": 2122,
+  "hydrationState": "DEHYDRATED",
+  "useLegacyTriggerBehavior": false,
+  "passwordProtected": false,
+  "deleted": false,
+  "abandoned": false,
+  "neverAbandon": false,
+  "settings": {},
+  "paused": false,
+  "enabled": true,
+  "restricted": false,
+  "container": false,
+  "subsetProcessing": false,
+  "databaseType": "MYSQL",
+  "triggeredByInput": true,
+  "triggerSettings": {
+    "triggers": [
+      {
+        "title": "Trigger #1",
+        "triggerEvents": [
+          {
+            "id": "23971b85-de20-4f89-a2bd-a6f4d30907f3",
+            "type": "DATASET_UPDATED",
+            "datasetId": "0bf7add1-4532-4ea0-861c-b147b3e09d36",
+            "triggerOnDataChanged": false
+          }
+        ],
+        "triggerConditions": []
+      }
+    ],
+    "zoneId": "America/New_York",
+    "locale": "en_US"
+  },
+  "draft": false,
+  "editable": true,
+  "numInputs": 2,
+  "numOutputs": 1,
+  "magic": false,
+  "tags": [
+    "prod",
+    "attribution"
+  ],
+  "actions": [
+    {
+      "type": "LoadFromVault",
+      "id": "d9367405-5638-43a8-ade9-d6469c973603",
+      "name": "sfdc_lead",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 96
+      },
+      "dataSourceId": "515c8333-3a04-4486-ba63-376f81227b4f",
+      "executeFlowWhenUpdated": false,
+      "onlyLoadNewVersions": false,
+      "tableName": "sfdc_lead"
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "84d7bd11-8356-4346-8016-78713231b9be",
+      "name": "dms_vehicle_sales",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 264
+      },
+      "dataSourceId": "0bf7add1-4532-4ea0-861c-b147b3e09d36",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "tableName": "dms_vehicle_sales"
+    },
+    {
+      "type": "GenerateTableAction",
+      "id": "9f0fa908-cf50-4980-97f9-bd927d6c7393",
+      "name": "leads_clean",
+      "dependsOn": [
+        "d9367405-5638-43a8-ade9-d6469c973603"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 200,
+        "y": 96
+      },
+      "tableName": "leads_clean",
+      "selectStatement": "SELECT `Id` AS lead_id,\n       UPPER(TRIM(`Dealer_Code__c`)) AS dealer_code,\n       DATE(CONVERT_TZ(`CreatedDate`, '+00:00', '-05:00')) AS lead_date,\n       `Email_Hash__c` AS email_hash,\n       `LeadSource` AS lead_source\nFROM sfdc_lead\nWHERE `Is_Test__c` = 'false'\n  AND `Email_Hash__c` IS NOT NULL\n  AND `Email_Hash__c` <> ''"
+    },
+    {
+      "type": "SQL",
+      "id": "2d9c0867-fda5-490d-9a3d-d3787f478c29",
+      "name": "index leads_clean",
+      "dependsOn": [
+        "9f0fa908-cf50-4980-97f9-bd927d6c7393"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 364,
+        "y": 96
+      },
+      "statements": [
+        "ALTER TABLE leads_clean ADD INDEX idx_leads_dealer_email (dealer_code, email_hash)"
+      ]
+    },
+    {
+      "type": "GenerateTableAction",
+      "id": "3c1aed99-8b61-4059-9145-49a94d3e72ab",
+      "name": "sales_clean",
+      "dependsOn": [
+        "84d7bd11-8356-4346-8016-78713231b9be"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 200,
+        "y": 264
+      },
+      "tableName": "sales_clean",
+      "selectStatement": "SELECT `Deal Number` AS deal_number,\n       UPPER(TRIM(`Dealer Code`)) AS dealer_code,\n       `Sale Date` AS sale_date,\n       `Customer Email Hash` AS email_hash,\n       `New/Used` AS new_used,\n       IFNULL(`Front Gross`, 0) + IFNULL(`Back Gross`, 0) AS total_gross\nFROM dms_vehicle_sales\nWHERE `Customer Email Hash` IS NOT NULL\n  AND `Customer Email Hash` <> ''\n  AND `Deal Status` = 'FINALIZED'"
+    },
+    {
+      "type": "GenerateTableAction",
+      "id": "9be9994d-12e8-4bc1-bab1-8ee7a2e4bf5f",
+      "name": "lead_sale_candidates",
+      "dependsOn": [
+        "2d9c0867-fda5-490d-9a3d-d3787f478c29",
+        "3c1aed99-8b61-4059-9145-49a94d3e72ab"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 528,
+        "y": 180
+      },
+      "tableName": "lead_sale_candidates",
+      "selectStatement": "SELECT s.deal_number,\n       s.dealer_code,\n       s.sale_date,\n       s.new_used,\n       s.total_gross,\n       l.lead_id,\n       l.lead_date,\n       l.lead_source,\n       DATEDIFF(s.sale_date, l.lead_date) AS days_to_sale\nFROM sales_clean s\nJOIN leads_clean l\n  ON l.dealer_code = s.dealer_code\n AND l.email_hash = s.email_hash\nWHERE l.lead_date <= s.sale_date\n  AND DATEDIFF(s.sale_date, l.lead_date) <= 90"
+    },
+    {
+      "type": "GenerateTableAction",
+      "id": "f5fcbe24-ae9b-4563-93b2-785e0f0c937e",
+      "name": "ranked_touches",
+      "dependsOn": [
+        "9be9994d-12e8-4bc1-bab1-8ee7a2e4bf5f"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 692,
+        "y": 180
+      },
+      "tableName": "ranked_touches",
+      "selectStatement": "SELECT c.*,\n       @touch_rank := IF(@prev_deal = c.deal_number, @touch_rank + 1, 1) AS touch_rank,\n       @prev_deal := c.deal_number AS prev_deal_marker\nFROM (SELECT * FROM lead_sale_candidates ORDER BY deal_number, lead_date DESC, lead_id) c,\n     (SELECT @touch_rank := 0, @prev_deal := '') vars"
+    },
+    {
+      "type": "PublishToVault",
+      "id": "6c222f0e-aaac-4d14-9117-0769ede8217c",
+      "name": "Lead to Sale Match",
+      "dependsOn": [
+        "f5fcbe24-ae9b-4563-93b2-785e0f0c937e"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 856,
+        "y": 180
+      },
+      "dataSource": {
+        "guid": "19942b32-6b18-4e63-8bc6-62358fc88f72",
+        "name": "Lead to Sale Match",
+        "type": "DataFlow"
+      },
+      "versionChainType": "REPLACE",
+      "selectStatement": "SELECT r.lead_id AS `Lead ID`,\n       r.dealer_code AS `Dealer Code`,\n       r.lead_date AS `Lead Date`,\n       r.lead_source AS `Lead Source`,\n       r.deal_number AS `Deal Number`,\n       r.sale_date AS `Sale Date`,\n       r.days_to_sale AS `Days to Sale`,\n       r.new_used AS `New/Used`,\n       ROUND(r.total_gross, 2) AS `Total Gross`,\n       DATE_FORMAT(r.sale_date, '%Y-%m') AS `Sale Month`,\n       (SELECT COUNT(*) FROM lead_sale_candidates x WHERE x.deal_number = r.deal_number) AS `Touches`\nFROM ranked_touches r\nWHERE r.touch_rank = 1"
+    }
+  ],
+  "lastExecution": {
+    "id": 937000,
+    "beginTime": 1796103060000,
+    "endTime": 1796103846000,
+    "state": "SUCCESS",
+    "totalRowsRead": 64328,
+    "totalRowsWritten": 4332
+  }
+}

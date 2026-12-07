@@ -1,0 +1,365 @@
+{
+  "cardId": 1488205001,
+  "cardTitle": "Dealer Scorecard — November 2026",
+  "pageId": 1204889402,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Dealer Name",
+      "type": "STRING"
+    },
+    {
+      "name": "Region",
+      "type": "STRING"
+    },
+    {
+      "name": "Leads",
+      "type": "LONG"
+    },
+    {
+      "name": "Spend",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Cost per Lead",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Lead to Sale %",
+      "type": "DOUBLE"
+    }
+  ],
+  "rows": [
+    [
+      "Bayview Automotive",
+      "West",
+      238,
+      22111.05,
+      92.90357142857142,
+      0.046218487394957986
+    ],
+    [
+      "Mesa Verde Automotive",
+      "Southeast",
+      219,
+      28533.8,
+      130.29132420091324,
+      0.0547945205479452
+    ],
+    [
+      "Granite Auto Center",
+      "Southeast",
+      212,
+      28111.07,
+      132.59938679245283,
+      0.06132075471698113
+    ],
+    [
+      "Patriot Motors",
+      "Central",
+      200,
+      26420.17,
+      132.10084999999998,
+      0.085
+    ],
+    [
+      "Union Square Motors",
+      "Northeast",
+      200,
+      25149.5,
+      125.7475,
+      0.085
+    ],
+    [
+      "Canyon Automotive",
+      "Northeast",
+      186,
+      24334.77,
+      130.83209677419356,
+      0.10215053763440861
+    ],
+    [
+      "Stonebridge Truck & Auto",
+      "West",
+      185,
+      21886.96,
+      118.30789189189188,
+      0.10270270270270271
+    ],
+    [
+      "Parkway Truck & Auto",
+      "Great Lakes",
+      178,
+      25806.58,
+      144.98078651685395,
+      0.14606741573033707
+    ],
+    [
+      "Westfield Automotive",
+      "West",
+      126,
+      11180.09,
+      88.73087301587302,
+      0.047619047619047616
+    ],
+    [
+      "Hillcrest Auto Group",
+      "Southeast",
+      121,
+      11401.45,
+      94.22685950413224,
+      0.049586776859504134
+    ],
+    [
+      "Keystone Motor Co.",
+      "West",
+      112,
+      11423.51,
+      101.995625,
+      0.15178571428571427
+    ],
+    [
+      "Heritage Motors",
+      "West",
+      112,
+      13839.91,
+      123.57062499999999,
+      0.044642857142857144
+    ],
+    [
+      "Harbor Automotive",
+      "Great Lakes",
+      112,
+      11928.48,
+      106.50428571428571,
+      0.08035714285714286
+    ],
+    [
+      "Crossroads Motors",
+      "Southeast",
+      112,
+      14268.49,
+      127.39723214285713,
+      0.07142857142857142
+    ],
+    [
+      "Pinnacle Automotive",
+      "Great Lakes",
+      109,
+      8931.17,
+      81.93733944954128,
+      0.06422018348623854
+    ],
+    [
+      "Old Mill Automotive",
+      "Northeast",
+      107,
+      11887.22,
+      111.09551401869159,
+      0.037383177570093455
+    ],
+    [
+      "Northgate Automotive",
+      "Great Lakes",
+      106,
+      13364.91,
+      126.08405660377359,
+      0.11320754716981132
+    ],
+    [
+      "Riverbend Automotive",
+      "Southeast",
+      104,
+      13583.43,
+      130.60990384615386,
+      0.07692307692307693
+    ],
+    [
+      "Redwood Automotive",
+      "Northeast",
+      100,
+      12080.44,
+      120.8044,
+      0.05
+    ],
+    [
+      "Prairie Auto Center",
+      "West",
+      96,
+      9649.62,
+      100.51687500000001,
+      0.07291666666666667
+    ],
+    [
+      "Eagle Ridge Truck & Auto",
+      "Great Lakes",
+      93,
+      14511.39,
+      156.03645161290322,
+      0.0967741935483871
+    ],
+    [
+      "Meadowbrook Auto Center",
+      "West",
+      91,
+      12062.199999999999,
+      132.55164835164834,
+      0.054945054945054944
+    ],
+    [
+      "Highland Motors",
+      "Central",
+      64,
+      6499.7699999999995,
+      101.55890624999999,
+      0.078125
+    ],
+    [
+      "Summit Auto Group",
+      "Southeast",
+      63,
+      4051.42,
+      64.30825396825396,
+      0.07936507936507936
+    ],
+    [
+      "Lakeside Motors",
+      "Southeast",
+      62,
+      6351.5199999999995,
+      102.44387096774193,
+      0.04838709677419355
+    ],
+    [
+      "Ironwood Motors",
+      "Central",
+      62,
+      5995.66,
+      96.7041935483871,
+      0.04838709677419355
+    ],
+    [
+      "Valley Auto Group",
+      "Great Lakes",
+      57,
+      7709.17,
+      135.24859649122808,
+      0.07017543859649122
+    ],
+    [
+      "Sterling Auto Group",
+      "Central",
+      57,
+      3482.13,
+      61.09,
+      0.10526315789473684
+    ],
+    [
+      "Gateway Automotive",
+      "Central",
+      57,
+      5598.72,
+      98.22315789473684,
+      0.07017543859649122
+    ],
+    [
+      "Twin Oaks Automotive",
+      "West",
+      55,
+      4239.77,
+      77.08672727272729,
+      0.09090909090909091
+    ],
+    [
+      "Clearwater Motor Co.",
+      "Great Lakes",
+      53,
+      3280.57,
+      61.897547169811325,
+      0.09433962264150944
+    ],
+    [
+      "Frontier Automotive",
+      "Northeast",
+      53,
+      5434.79,
+      102.54320754716981,
+      0.018867924528301886
+    ],
+    [
+      "Liberty Motor Co.",
+      "Central",
+      48,
+      4365.95,
+      90.95729166666666,
+      0.16666666666666666
+    ],
+    [
+      "Lighthouse Motors",
+      "Great Lakes",
+      47,
+      5422.8,
+      115.37872340425533,
+      0.02127659574468085
+    ],
+    [
+      "Three Rivers Automotive",
+      "Northeast",
+      47,
+      4302.97,
+      91.55255319148937,
+      0.1276595744680851
+    ],
+    [
+      "Bluegrass Automotive",
+      "Northeast",
+      44,
+      4159.38,
+      94.53136363636364,
+      0.045454545454545456
+    ],
+    [
+      "Blue Water Auto Group",
+      "Southeast",
+      44,
+      6826.55,
+      155.14886363636364,
+      0.06818181818181818
+    ],
+    [
+      "Cornerstone Auto Center",
+      "Central",
+      43,
+      5934.25,
+      138.00581395348837,
+      0.09302325581395349
+    ],
+    [
+      "Capitol Auto Center",
+      "Northeast",
+      42,
+      5518.63,
+      131.3959523809524,
+      0.047619047619047616
+    ],
+    [
+      "Sunbelt Automotive",
+      "Central",
+      37,
+      5672.59,
+      153.31324324324325,
+      0.16216216216216217
+    ],
+    [
+      "Unknown (D99001)",
+      "Unassigned",
+      1,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

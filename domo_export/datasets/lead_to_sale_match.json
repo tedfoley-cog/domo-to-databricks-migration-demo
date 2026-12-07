@@ -1,0 +1,77 @@
+{
+  "id": "19942b32-6b18-4e63-8bc6-62358fc88f72",
+  "name": "Lead to Sale Match",
+  "description": "Output of MySQL DataFlow 'Lead-to-Sale Attribution (MySQL)'. Last-touch within 90 days.",
+  "rows": 4332,
+  "columns": 11,
+  "schema": {
+    "columns": [
+      {
+        "type": "STRING",
+        "name": "Lead ID"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer Code"
+      },
+      {
+        "type": "DATE",
+        "name": "Lead Date"
+      },
+      {
+        "type": "STRING",
+        "name": "Lead Source"
+      },
+      {
+        "type": "STRING",
+        "name": "Deal Number"
+      },
+      {
+        "type": "DATE",
+        "name": "Sale Date"
+      },
+      {
+        "type": "LONG",
+        "name": "Days to Sale"
+      },
+      {
+        "type": "STRING",
+        "name": "New/Used"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Total Gross"
+      },
+      {
+        "type": "STRING",
+        "name": "Sale Month"
+      },
+      {
+        "type": "LONG",
+        "name": "Touches"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320420,
+    "name": "Sanjay Patel"
+  },
+  "createdAt": "2021-08-30T20:00:00Z",
+  "updatedAt": "2026-12-01T06:04:00Z",
+  "dataCurrentAt": "2026-12-01T06:04:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "dataflow",
+    "transportType": "DATAFLOW",
+    "updateMethod": "REPLACE",
+    "schedule": "Triggered by input"
+  },
+  "dataflowId": 57,
+  "extract": {
+    "file": "data/lead_to_sale_match.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 4332
+  }
+}

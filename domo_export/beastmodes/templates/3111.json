@@ -1,0 +1,56 @@
+{
+  "id": 3111,
+  "name": "Cost per Lead (old)",
+  "owner": 1873320422,
+  "locked": false,
+  "global": false,
+  "expression": "SUM(`Media Cost`) / SUM(`Lead Count`)",
+  "checkSum": "73c5b256a1d2ce00fecfc5488f5812a3dade58fd",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "60c53166-cb9a-4756-a4b6-2a6d93091816"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "INVALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1301170440"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "INVALID"
+    }
+  ],
+  "legacyId": "calculation_19b52191-7a12-42ee-81cc-65959e62d9ad",
+  "created": 1612191600000,
+  "lastModified": 1613919600000,
+  "aggregated": true,
+  "analytic": false,
+  "nonAggregatedColumns": [],
+  "dataType": "DOUBLE",
+  "status": "INVALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Media Cost`",
+      "columnPosition": 4
+    },
+    {
+      "columnName": "`Lead Count`",
+      "columnPosition": 24
+    }
+  ],
+  "functions": [
+    "SUM",
+    "DOMO_OP_DIVIDE"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

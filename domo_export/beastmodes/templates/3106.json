@@ -1,0 +1,57 @@
+{
+  "id": 3106,
+  "name": "Budget Utilization %",
+  "owner": 1873320430,
+  "locked": false,
+  "global": false,
+  "expression": "SUM(`Spend`) / NULLIF(SUM(`Effective Budget`), 0)",
+  "checkSum": "0148355f0e9ad371981cbe0217de068d0b0d1287",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1488203394"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_e9c6e00f-608d-424b-89fc-68af95bd12d9",
+  "created": 1684764000000,
+  "lastModified": 1685541600000,
+  "aggregated": true,
+  "analytic": false,
+  "nonAggregatedColumns": [],
+  "dataType": "DOUBLE",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Spend`",
+      "columnPosition": 4
+    },
+    {
+      "columnName": "`Effective Budget`",
+      "columnPosition": 26
+    }
+  ],
+  "functions": [
+    "SUM",
+    "NULLIF",
+    "DOMO_OP_DIVIDE"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

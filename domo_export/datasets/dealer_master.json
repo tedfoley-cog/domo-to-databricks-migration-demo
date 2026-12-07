@@ -1,0 +1,73 @@
+{
+  "id": "7a60d95a-27dc-4389-b3a4-1c23741b4592",
+  "name": "Dealer Master (Google Sheet)",
+  "description": "Program roster maintained by Dealer Success in a shared Google Sheet. Hand-edited.",
+  "rows": 42,
+  "columns": 10,
+  "schema": {
+    "columns": [
+      {
+        "type": "STRING",
+        "name": "Dealer Code"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer Name"
+      },
+      {
+        "type": "STRING",
+        "name": "Region"
+      },
+      {
+        "type": "STRING",
+        "name": "Zone"
+      },
+      {
+        "type": "STRING",
+        "name": "State"
+      },
+      {
+        "type": "STRING",
+        "name": "City"
+      },
+      {
+        "type": "STRING",
+        "name": "Program Tier"
+      },
+      {
+        "type": "DATE",
+        "name": "Enrolled Date"
+      },
+      {
+        "type": "DOUBLE",
+        "name": "Monthly Media Budget"
+      },
+      {
+        "type": "STRING",
+        "name": "Active"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320418,
+    "name": "Jenna Lindqvist"
+  },
+  "createdAt": "2020-09-14T12:00:00Z",
+  "updatedAt": "2026-12-01T04:00:00Z",
+  "dataCurrentAt": "2026-12-01T04:00:00Z",
+  "pdpEnabled": false,
+  "policies": [],
+  "stream": {
+    "dataProviderType": "google-spreadsheets",
+    "transportType": "CONNECTOR",
+    "updateMethod": "REPLACE",
+    "schedule": "Every 4 hours"
+  },
+  "dataflowId": null,
+  "extract": {
+    "file": "data/dealer_master.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 42
+  }
+}

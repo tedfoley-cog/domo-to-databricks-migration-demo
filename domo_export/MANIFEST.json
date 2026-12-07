@@ -1,0 +1,21 @@
+{
+  "instance": "meridiandealer.domo.com",
+  "exportedAt": "2026-12-01T07:05:00Z",
+  "asOf": "2026-12-01",
+  "exportedBy": "svc-domo-migration",
+  "tool": "domo-export 0.9 (API: /v1/datasets, /api/dataprocessing/v1/dataflows, /api/content/v1/cards, /api/content/v1/pages, /api/query/v1/functions)",
+  "counts": {
+    "datasets": 13,
+    "dataflows": 5,
+    "cards": 15,
+    "pages": 4,
+    "beastModes": 12,
+    "cardSnapshots": 13
+  },
+  "notes": [
+    "Extracts pulled with a PDP-exempt service account; PDP policies are exported on each dataset.",
+    "Card snapshots are the values Domo rendered on the as-of date and are the parity baseline.",
+    "DomoStats Activity Log covers 2026-09-02 .. 2026-11-30 (90 days).",
+    "Lead Funnel Daily (OLD) was not extracted (flow disabled since 2025-03-14)."
+  ]
+}

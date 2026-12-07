@@ -1,0 +1,45 @@
+{
+  "cardId": 1488203345,
+  "cardTitle": "Cost per Lead by Region (Last 6 Months)",
+  "pageId": 1204889321,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Region",
+      "type": "STRING"
+    },
+    {
+      "name": "Cost per Lead",
+      "type": "DOUBLE"
+    }
+  ],
+  "rows": [
+    [
+      "Central",
+      112.34732317423807
+    ],
+    [
+      "Great Lakes",
+      113.12729845276874
+    ],
+    [
+      "Northeast",
+      110.33445794942168
+    ],
+    [
+      "Southeast",
+      124.44552814327486
+    ],
+    [
+      "Unassigned",
+      0.0
+    ],
+    [
+      "West",
+      105.60277660780818
+    ]
+  ]
+}

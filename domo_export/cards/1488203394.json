@@ -1,0 +1,98 @@
+{
+  "id": 1488203394,
+  "urn": "1488203394",
+  "title": "Paid Spend vs Effective Budget",
+  "description": "",
+  "type": "kpi",
+  "chartType": "badge_line_bar",
+  "owners": [
+    {
+      "id": 1873320430,
+      "type": "USER",
+      "displayName": "Kim Oyelaran"
+    }
+  ],
+  "created": 1684713600000,
+  "lastModified": 1715990400000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889321
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Month",
+            "mapping": "ITEM"
+          },
+          {
+            "column": "Spend",
+            "mapping": "VALUE",
+            "aggregation": "SUM"
+          },
+          {
+            "formulaId": "calculation_e9c6e00f-608d-424b-89fc-68af95bd12d9",
+            "column": "Budget Utilization %",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [],
+        "orderBy": [
+          {
+            "column": "Month",
+            "order": "ASCENDING"
+          }
+        ],
+        "groupBy": [
+          {
+            "column": "Month"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_e9c6e00f-608d-424b-89fc-68af95bd12d9",
+        "name": "Budget Utilization %",
+        "formula": "SUM(`Spend`) / NULLIF(SUM(`Effective Budget`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Paid Spend vs Effective Budget",
+    "description": "",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_line_bar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

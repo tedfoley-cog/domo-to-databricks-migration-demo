@@ -1,0 +1,135 @@
+{
+  "id": 1488205001,
+  "urn": "1488205001",
+  "title": "Dealer Scorecard — November 2026",
+  "description": "PDP: field managers see their region only.",
+  "type": "kpi",
+  "chartType": "badge_flex_table",
+  "owners": [
+    {
+      "id": 1873320415,
+      "type": "USER",
+      "displayName": "Marcus Okafor"
+    }
+  ],
+  "created": 1661990400000,
+  "lastModified": 1674518400000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889402
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Dealer Name",
+            "mapping": "ITEM"
+          },
+          {
+            "column": "Region",
+            "mapping": "ITEM"
+          },
+          {
+            "column": "Leads",
+            "mapping": "VALUE",
+            "aggregation": "SUM"
+          },
+          {
+            "column": "Spend",
+            "mapping": "VALUE",
+            "aggregation": "SUM"
+          },
+          {
+            "formulaId": "calculation_04502113-e793-4ade-a8af-fcbed126c5cd",
+            "column": "Cost per Lead",
+            "mapping": "VALUE"
+          },
+          {
+            "formulaId": "calculation_baa5278d-6b77-4ab7-b19f-bf8e57b054c0",
+            "column": "Lead to Sale %",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [
+          {
+            "column": "Month",
+            "values": [
+              "2026-11"
+            ],
+            "operand": "IN",
+            "dataType": "string",
+            "filterType": "COLUMN"
+          }
+        ],
+        "orderBy": [
+          {
+            "column": "Leads",
+            "order": "DESCENDING"
+          }
+        ],
+        "groupBy": [
+          {
+            "column": "Dealer Name"
+          },
+          {
+            "column": "Region"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_04502113-e793-4ade-a8af-fcbed126c5cd",
+        "name": "Cost per Lead",
+        "formula": "SUM(`Spend`) / NULLIF(SUM(`Leads`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      },
+      {
+        "id": "calculation_baa5278d-6b77-4ab7-b19f-bf8e57b054c0",
+        "name": "Lead to Sale %",
+        "formula": "SUM(`Matched Sales`) / NULLIF(SUM(`Leads`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "Dealer Scorecard — November 2026",
+    "description": "PDP: field managers see their region only.",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_flex_table",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

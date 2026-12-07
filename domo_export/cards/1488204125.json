@@ -1,0 +1,88 @@
+{
+  "id": 1488204125,
+  "urn": "1488204125",
+  "title": "CPL — Platform Reported",
+  "description": "Uses platform-reported leads (Google conversions + Meta lead forms), not CRM leads.",
+  "type": "kpi",
+  "chartType": "badge_horiz_bar",
+  "owners": [
+    {
+      "id": 1873320431,
+      "type": "USER",
+      "displayName": "Ethan Morrow"
+    }
+  ],
+  "created": 1727740800000,
+  "lastModified": 1775088000000,
+  "locked": false,
+  "datasources": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "dataType": "dataflow"
+    }
+  ],
+  "adminAllowed": true,
+  "pages": [
+    1204889377
+  ],
+  "definition": {
+    "subscriptions": {
+      "main": {
+        "name": "main",
+        "columns": [
+          {
+            "column": "Region",
+            "mapping": "ITEM"
+          },
+          {
+            "formulaId": "calculation_b9083db5-c148-4e45-b289-a45852112e1f",
+            "column": "CPL (Platform)",
+            "mapping": "VALUE"
+          }
+        ],
+        "filters": [],
+        "orderBy": [],
+        "groupBy": [
+          {
+            "column": "Region"
+          }
+        ],
+        "fiscal": false,
+        "projection": false,
+        "distinct": false
+      }
+    },
+    "formulas": [
+      {
+        "id": "calculation_b9083db5-c148-4e45-b289-a45852112e1f",
+        "name": "CPL (Platform)",
+        "formula": "SUM(`Spend`) / NULLIF(SUM(`Platform Leads`), 0)",
+        "status": "VALID",
+        "dataType": "DOUBLE",
+        "persistedOnDataSource": true,
+        "isAggregatable": true,
+        "bignumber": false
+      }
+    ],
+    "conditionalFormats": [],
+    "annotations": [],
+    "slicers": [],
+    "title": "CPL — Platform Reported",
+    "description": "Uses platform-reported leads (Google conversions + Meta lead forms), not CRM leads.",
+    "chartVersion": "12",
+    "charts": {
+      "main": {
+        "component": "main",
+        "chartType": "badge_horiz_bar",
+        "overrides": {},
+        "goal": null
+      }
+    },
+    "allowTableDrill": true,
+    "segments": {
+      "active": [],
+      "definitions": []
+    }
+  }
+}

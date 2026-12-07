@@ -1,0 +1,201 @@
+{
+  "id": 29,
+  "name": "Lead Funnel | Daily (OLD - do not use)",
+  "description": "Original funnel ETL (UTC dates, no dedupe). Replaced by flow 41.",
+  "dapDataFlowId": "8dcff9ed-906d-427a-8ee1-4cd96b6dc7bd",
+  "responsibleUserId": 1873320422,
+  "owner": {
+    "id": 1873320422,
+    "name": "Rob Delacruz"
+  },
+  "runState": "DISABLED",
+  "created": 1601570400000,
+  "modified": 1741932060000,
+  "engineProperties": {
+    "kettle.mode": "STRICT"
+  },
+  "inputs": [
+    {
+      "dataSourceId": "515c8333-3a04-4486-ba63-376f81227b4f",
+      "dataSourceName": "SFDC | Lead",
+      "executeFlowWhenUpdated": false,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    }
+  ],
+  "outputs": [
+    {
+      "dataSourceId": "60c53166-cb9a-4756-a4b6-2a6d93091816",
+      "dataSourceName": "Lead Funnel Daily (OLD)",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "executionCount": 1104,
+  "executionSuccessCount": 1059,
+  "hydrationState": "DEHYDRATED",
+  "useLegacyTriggerBehavior": false,
+  "passwordProtected": false,
+  "deleted": false,
+  "abandoned": false,
+  "neverAbandon": false,
+  "settings": {
+    "collation": "BINARY"
+  },
+  "paused": false,
+  "enabled": false,
+  "restricted": false,
+  "container": false,
+  "subsetProcessing": false,
+  "databaseType": "MAGIC",
+  "triggeredByInput": false,
+  "triggerSettings": {
+    "triggers": [],
+    "zoneId": "America/New_York",
+    "locale": "en_US"
+  },
+  "draft": false,
+  "editable": true,
+  "numInputs": 1,
+  "numOutputs": 1,
+  "magic": true,
+  "tags": [
+    "deprecated"
+  ],
+  "actions": [
+    {
+      "type": "LoadFromVault",
+      "id": "f9b2fab2-f0ca-435f-941e-0010e0d1cc79",
+      "name": "SFDC | Lead",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 96
+      },
+      "dataSourceId": "515c8333-3a04-4486-ba63-376f81227b4f",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "4148c876-d100-4b56-a4c7-5c5441a47982",
+      "name": "Lead fields",
+      "dependsOn": [
+        "f9b2fab2-f0ca-435f-941e-0010e0d1cc79"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 96
+      },
+      "expressions": [
+        {
+          "expression": "DATE(`CreatedDate`)",
+          "fieldName": "Lead Date",
+          "settings": null
+        },
+        {
+          "expression": "`Dealer_Code__c`",
+          "fieldName": "Dealer",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "GroupBy",
+      "id": "1ab90fd1-466c-417b-ba21-46c6b07b51f2",
+      "name": "Counts",
+      "dependsOn": [
+        "4148c876-d100-4b56-a4c7-5c5441a47982"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 96
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Lead Date"
+        },
+        {
+          "name": "Dealer"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Lead Count",
+          "settings": null,
+          "source": "Id",
+          "type": "COUNT_ALL",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "Constant",
+      "id": "f02aac9a-ce9d-4236-871e-3551169cf59a",
+      "name": "Media cost placeholder",
+      "dependsOn": [
+        "1ab90fd1-466c-417b-ba21-46c6b07b51f2"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 432,
+        "y": 96
+      },
+      "fields": [
+        {
+          "expr": null,
+          "name": "Media Cost",
+          "type": "STRING",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "PublishToVault",
+      "id": "7ef82fcc-0a33-4e1b-a0ed-90fa6bc2c5bd",
+      "name": "Lead Funnel Daily (OLD)",
+      "dependsOn": [
+        "f02aac9a-ce9d-4236-871e-3551169cf59a"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 564,
+        "y": 96
+      },
+      "dataSource": {
+        "guid": "60c53166-cb9a-4756-a4b6-2a6d93091816",
+        "name": "Lead Funnel Daily (OLD)",
+        "type": "DataFlow"
+      },
+      "partitioned": false,
+      "schemaSource": "DATAFLOW",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "lastExecution": {
+    "id": 77104,
+    "beginTime": 1741932000000,
+    "endTime": 1741932180000,
+    "state": "SUCCESS",
+    "totalRowsRead": 412880,
+    "totalRowsWritten": 118204
+  }
+}

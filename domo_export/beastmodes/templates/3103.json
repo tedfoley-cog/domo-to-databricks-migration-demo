@@ -1,0 +1,57 @@
+{
+  "id": 3103,
+  "name": "Share of Month Leads",
+  "owner": 1873320418,
+  "locked": false,
+  "global": false,
+  "expression": "SUM(`Leads`) / SUM(SUM(`Leads`) FIXED (BY `Month`))",
+  "checkSum": "f9468a42bce0c37927002fd0b00bc63f5093ab04",
+  "links": [
+    {
+      "resource": {
+        "type": "DATA_SOURCE",
+        "id": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    },
+    {
+      "resource": {
+        "type": "CARD",
+        "id": "1488203366"
+      },
+      "visible": true,
+      "active": false,
+      "valid": "VALID"
+    }
+  ],
+  "legacyId": "calculation_72aab117-e8bb-4019-aca3-00149e65382f",
+  "created": 1677783600000,
+  "lastModified": 1700420400000,
+  "aggregated": true,
+  "analytic": false,
+  "nonAggregatedColumns": [],
+  "dataType": "DOUBLE",
+  "status": "VALID",
+  "cacheWindow": "non_dynamic",
+  "columnPositions": [
+    {
+      "columnName": "`Leads`",
+      "columnPosition": 4
+    },
+    {
+      "columnName": "`Month`",
+      "columnPosition": 42
+    }
+  ],
+  "functions": [
+    "SUM",
+    "FIXED",
+    "DOMO_OP_DIVIDE"
+  ],
+  "functionTemplateDependencies": [],
+  "archived": false,
+  "hidden": false,
+  "variable": false
+}

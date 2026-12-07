@@ -1,0 +1,1068 @@
+{
+  "id": 63,
+  "name": "Dealer Scorecard | Monthly (Prod)",
+  "description": "Dealer x month scorecard: leads, paid media, attributed sales, site sessions, co-op budget.",
+  "dapDataFlowId": "ca5e23d3-b250-4f05-ace9-ca5e3297e14b",
+  "responsibleUserId": 1873320415,
+  "owner": {
+    "id": 1873320415,
+    "name": "Marcus Okafor"
+  },
+  "runState": "ENABLED",
+  "created": 1655740920000,
+  "modified": 1791993300000,
+  "engineProperties": {
+    "kettle.mode": "STRICT"
+  },
+  "inputs": [
+    {
+      "dataSourceId": "32cc04af-2f21-4a3d-810e-4c356d258655",
+      "dataSourceName": "Lead Funnel Daily",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+      "dataSourceName": "Media Spend Unified Daily",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "19942b32-6b18-4e63-8bc6-62358fc88f72",
+      "dataSourceName": "Lead to Sale Match",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "2382d326-db5b-4140-b3c4-6dce5759a20a",
+      "dataSourceName": "GA4 | Dealer Site Sessions Daily",
+      "executeFlowWhenUpdated": false,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "4ed9c64f-a9d8-483b-aa53-6c4dba315e9a",
+      "dataSourceName": "Co-op Budget Adjustments (Webform)",
+      "executeFlowWhenUpdated": false,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    },
+    {
+      "dataSourceId": "7a60d95a-27dc-4389-b3a4-1c23741b4592",
+      "dataSourceName": "Dealer Master (Google Sheet)",
+      "executeFlowWhenUpdated": false,
+      "onlyLoadNewVersions": false,
+      "recentVersionCutoffMs": 0
+    }
+  ],
+  "outputs": [
+    {
+      "dataSourceId": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+      "dataSourceName": "Dealer Scorecard Monthly",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "executionCount": 2219,
+  "executionSuccessCount": 2201,
+  "hydrationState": "DEHYDRATED",
+  "useLegacyTriggerBehavior": false,
+  "passwordProtected": false,
+  "deleted": false,
+  "abandoned": false,
+  "neverAbandon": false,
+  "settings": {
+    "collation": "BINARY"
+  },
+  "paused": false,
+  "enabled": true,
+  "restricted": false,
+  "container": false,
+  "subsetProcessing": false,
+  "databaseType": "MAGIC",
+  "triggeredByInput": true,
+  "triggerSettings": {
+    "triggers": [
+      {
+        "title": "Trigger #1",
+        "triggerEvents": [
+          {
+            "id": "791c54d6-4335-4a71-a3d1-54d5dfe04732",
+            "type": "DATASET_UPDATED",
+            "datasetId": "32cc04af-2f21-4a3d-810e-4c356d258655",
+            "triggerOnDataChanged": false
+          },
+          {
+            "id": "b3f5486d-da9c-49db-bc46-2f138835eeb5",
+            "type": "DATASET_UPDATED",
+            "datasetId": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+            "triggerOnDataChanged": false
+          },
+          {
+            "id": "4587d32b-bed5-4106-8eca-7becff29702b",
+            "type": "DATASET_UPDATED",
+            "datasetId": "19942b32-6b18-4e63-8bc6-62358fc88f72",
+            "triggerOnDataChanged": false
+          }
+        ],
+        "triggerConditions": []
+      }
+    ],
+    "zoneId": "America/New_York",
+    "locale": "en_US"
+  },
+  "draft": false,
+  "editable": true,
+  "numInputs": 6,
+  "numOutputs": 1,
+  "magic": true,
+  "tags": [
+    "prod",
+    "exec",
+    "field"
+  ],
+  "actions": [
+    {
+      "type": "LoadFromVault",
+      "id": "04d2b457-2f97-4d48-bdff-aff30347d84c",
+      "name": "Lead Funnel Daily",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 48
+      },
+      "dataSourceId": "32cc04af-2f21-4a3d-810e-4c356d258655",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "979191e0-b0ad-4ca2-8be0-76cc5480f135",
+      "name": "Leads: month",
+      "dependsOn": [
+        "04d2b457-2f97-4d48-bdff-aff30347d84c"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 48
+      },
+      "expressions": [
+        {
+          "expression": "DATE_FORMAT(`Lead Date`, '%Y-%m')",
+          "fieldName": "Month",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "GroupBy",
+      "id": "82a882b2-462c-47b3-8db2-033114c5e97d",
+      "name": "Leads by dealer month",
+      "dependsOn": [
+        "979191e0-b0ad-4ca2-8be0-76cc5480f135"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 48
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Dealer Code"
+        },
+        {
+          "name": "Dealer Name"
+        },
+        {
+          "name": "Region"
+        },
+        {
+          "name": "Program Tier"
+        },
+        {
+          "name": "Month"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Leads",
+          "settings": null,
+          "source": "Leads",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Converted Leads",
+          "settings": null,
+          "source": "Converted Leads",
+          "type": "SUM",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "7f6f7227-0426-4bd8-9dea-1a907b76083f",
+      "name": "Media Spend Unified Daily",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 168
+      },
+      "dataSourceId": "71c2ac25-069e-4d35-aedf-0f8b9a3dea24",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "2351f5f4-9eaa-4cd7-88b3-02e48de009fb",
+      "name": "Spend: month",
+      "dependsOn": [
+        "7f6f7227-0426-4bd8-9dea-1a907b76083f"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 168
+      },
+      "expressions": [
+        {
+          "expression": "DATE_FORMAT(`Spend Date`, '%Y-%m')",
+          "fieldName": "Month",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "GroupBy",
+      "id": "08031e9b-53e5-41f4-b4b1-b5fe4ea2a894",
+      "name": "Spend by dealer month",
+      "dependsOn": [
+        "2351f5f4-9eaa-4cd7-88b3-02e48de009fb"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 168
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Dealer Code"
+        },
+        {
+          "name": "Month"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Spend",
+          "settings": null,
+          "source": "Spend",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Impressions",
+          "settings": null,
+          "source": "Impressions",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Clicks",
+          "settings": null,
+          "source": "Clicks",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Platform Leads",
+          "settings": null,
+          "source": "Platform Leads",
+          "type": "SUM",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "7ed0ba98-6fd5-4091-b3f6-17ec39baf694",
+      "name": "Lead to Sale Match",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 288
+      },
+      "dataSourceId": "19942b32-6b18-4e63-8bc6-62358fc88f72",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "GroupBy",
+      "id": "52c8bd15-5730-448e-a19b-2fabbf9586b2",
+      "name": "Matched sales by month",
+      "dependsOn": [
+        "7ed0ba98-6fd5-4091-b3f6-17ec39baf694"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 288
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Dealer Code"
+        },
+        {
+          "name": "Sale Month"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Matched Sales",
+          "settings": null,
+          "source": "Deal Number",
+          "type": "COUNT_ALL",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Attributed Gross",
+          "settings": null,
+          "source": "Total Gross",
+          "type": "SUM",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "SelectValues",
+      "id": "08b1558d-3dac-4081-8866-f6745dc4f19a",
+      "name": "Sale month as month",
+      "dependsOn": [
+        "52c8bd15-5730-448e-a19b-2fabbf9586b2"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 288
+      },
+      "fields": [
+        {
+          "name": "Dealer Code",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Sale Month",
+          "rename": "Month",
+          "remove": false
+        },
+        {
+          "name": "Matched Sales",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Attributed Gross",
+          "rename": null,
+          "remove": false
+        }
+      ]
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "aaf5c189-dc3f-44f6-969e-aeee5e452281",
+      "name": "GA4 | Dealer Site Sessions Daily",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 408
+      },
+      "dataSourceId": "2382d326-db5b-4140-b3c4-6dce5759a20a",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "637e59c4-2a7c-497e-ab42-5d5cae23add5",
+      "name": "GA4: dealer + month",
+      "dependsOn": [
+        "aaf5c189-dc3f-44f6-969e-aeee5e452281"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 408
+      },
+      "expressions": [
+        {
+          "expression": "UPPER(TRIM(`dealerCode`))",
+          "fieldName": "Dealer Code",
+          "settings": null
+        },
+        {
+          "expression": "DATE_FORMAT(`date`, '%Y-%m')",
+          "fieldName": "Month",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "GroupBy",
+      "id": "c41eaff6-ab91-4b20-8159-42ce231eb32b",
+      "name": "Sessions by dealer month",
+      "dependsOn": [
+        "637e59c4-2a7c-497e-ab42-5d5cae23add5"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 408
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Dealer Code"
+        },
+        {
+          "name": "Month"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Sessions",
+          "settings": null,
+          "source": "sessions",
+          "type": "SUM",
+          "valuefield": null
+        },
+        {
+          "expression": null,
+          "name": "Key Events",
+          "settings": null,
+          "source": "keyEvents",
+          "type": "SUM",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "68ea7bc0-0c8f-4736-96f5-3cf3d4cae2e1",
+      "name": "Co-op Budget Adjustments (Webform)",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 528
+      },
+      "dataSourceId": "4ed9c64f-a9d8-483b-aa53-6c4dba315e9a",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "4996335a-fe73-4e3c-b48e-b1bbb7a6d5d7",
+      "name": "Co-op: clean code",
+      "dependsOn": [
+        "68ea7bc0-0c8f-4736-96f5-3cf3d4cae2e1"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 528
+      },
+      "expressions": [
+        {
+          "expression": "UPPER(TRIM(`Dealer Code`))",
+          "fieldName": "Dealer Code",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "GroupBy",
+      "id": "b269fd3f-a549-4dee-ac00-58eb403f4480",
+      "name": "Co-op by dealer month",
+      "dependsOn": [
+        "4996335a-fe73-4e3c-b48e-b1bbb7a6d5d7"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 528
+      },
+      "addLineNumber": false,
+      "allRows": false,
+      "giveBackRow": false,
+      "groups": [
+        {
+          "name": "Dealer Code"
+        },
+        {
+          "name": "Month"
+        }
+      ],
+      "fields": [
+        {
+          "expression": null,
+          "name": "Co-op Adjustment",
+          "settings": null,
+          "source": "Adjustment Amount",
+          "type": "SUM",
+          "valuefield": null
+        }
+      ]
+    },
+    {
+      "type": "LoadFromVault",
+      "id": "b5cba41c-7068-4847-8c6b-01dfe40c382d",
+      "name": "Dealer Master (Google Sheet)",
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 36,
+        "y": 648
+      },
+      "dataSourceId": "7a60d95a-27dc-4389-b3a4-1c23741b4592",
+      "executeFlowWhenUpdated": true,
+      "onlyLoadNewVersions": false,
+      "pseudoDataSource": false,
+      "truncateRows": false,
+      "truncateTextColumns": false
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "1724d83c-bc72-4321-81ab-6c3b4b6a62ae",
+      "name": "Master: clean code",
+      "dependsOn": [
+        "b5cba41c-7068-4847-8c6b-01dfe40c382d"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 168,
+        "y": 648
+      },
+      "expressions": [
+        {
+          "expression": "UPPER(TRIM(`Dealer Code`))",
+          "fieldName": "Dealer Code",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "Filter",
+      "id": "76199be7-d070-41ee-89c5-da3d448ee61a",
+      "name": "Master: active",
+      "dependsOn": [
+        "1724d83c-bc72-4321-81ab-6c3b4b6a62ae"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 300,
+        "y": 648
+      },
+      "filterList": [
+        {
+          "andFilterList": [],
+          "expression": null,
+          "leftField": "Active",
+          "operator": "EQ",
+          "rightExpr": null,
+          "rightField": null,
+          "rightValue": {
+            "type": "STRING",
+            "value": "Y"
+          }
+        }
+      ]
+    },
+    {
+      "type": "SelectValues",
+      "id": "9952ada2-c9eb-4c5d-a888-2c4b9f08e1d9",
+      "name": "Master: budget",
+      "dependsOn": [
+        "76199be7-d070-41ee-89c5-da3d448ee61a"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 432,
+        "y": 648
+      },
+      "fields": [
+        {
+          "name": "Dealer Code",
+          "rename": null,
+          "remove": false
+        },
+        {
+          "name": "Monthly Media Budget",
+          "rename": null,
+          "remove": false
+        }
+      ]
+    },
+    {
+      "type": "MergeJoin",
+      "id": "50f13592-5927-4591-9c04-a739b0616d56",
+      "name": "Leads + spend",
+      "dependsOn": [
+        "82a882b2-462c-47b3-8db2-033114c5e97d",
+        "08031e9b-53e5-41f4-b4b1-b5fe4ea2a894"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 456,
+        "y": 108
+      },
+      "joinType": "LEFT OUTER",
+      "keys1": [
+        "Dealer Code",
+        "Month"
+      ],
+      "keys2": [
+        "Dealer Code",
+        "Month"
+      ],
+      "step1": "82a882b2-462c-47b3-8db2-033114c5e97d",
+      "step2": "08031e9b-53e5-41f4-b4b1-b5fe4ea2a894",
+      "schemaModification2": [
+        {
+          "name": "Dealer Code",
+          "remove": true,
+          "rename": ""
+        },
+        {
+          "name": "Month",
+          "remove": true,
+          "rename": ""
+        }
+      ]
+    },
+    {
+      "type": "MergeJoin",
+      "id": "cc53e7aa-3489-42d7-93f6-e95e0f464dc5",
+      "name": "+ matched sales",
+      "dependsOn": [
+        "50f13592-5927-4591-9c04-a739b0616d56",
+        "08b1558d-3dac-4081-8866-f6745dc4f19a"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 588,
+        "y": 168
+      },
+      "joinType": "LEFT OUTER",
+      "keys1": [
+        "Dealer Code",
+        "Month"
+      ],
+      "keys2": [
+        "Dealer Code",
+        "Month"
+      ],
+      "step1": "50f13592-5927-4591-9c04-a739b0616d56",
+      "step2": "08b1558d-3dac-4081-8866-f6745dc4f19a",
+      "schemaModification2": [
+        {
+          "name": "Dealer Code",
+          "remove": true,
+          "rename": ""
+        },
+        {
+          "name": "Month",
+          "remove": true,
+          "rename": ""
+        }
+      ]
+    },
+    {
+      "type": "MergeJoin",
+      "id": "87e2cab1-73f3-4e5f-ac8e-1baca6b6b8ae",
+      "name": "+ sessions",
+      "dependsOn": [
+        "cc53e7aa-3489-42d7-93f6-e95e0f464dc5",
+        "c41eaff6-ab91-4b20-8159-42ce231eb32b"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 720,
+        "y": 228
+      },
+      "joinType": "LEFT OUTER",
+      "keys1": [
+        "Dealer Code",
+        "Month"
+      ],
+      "keys2": [
+        "Dealer Code",
+        "Month"
+      ],
+      "step1": "cc53e7aa-3489-42d7-93f6-e95e0f464dc5",
+      "step2": "c41eaff6-ab91-4b20-8159-42ce231eb32b",
+      "schemaModification2": [
+        {
+          "name": "Dealer Code",
+          "remove": true,
+          "rename": ""
+        },
+        {
+          "name": "Month",
+          "remove": true,
+          "rename": ""
+        }
+      ]
+    },
+    {
+      "type": "MergeJoin",
+      "id": "91671433-9c06-40e6-830e-755aba35c6a1",
+      "name": "+ co-op",
+      "dependsOn": [
+        "87e2cab1-73f3-4e5f-ac8e-1baca6b6b8ae",
+        "b269fd3f-a549-4dee-ac00-58eb403f4480"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 852,
+        "y": 288
+      },
+      "joinType": "LEFT OUTER",
+      "keys1": [
+        "Dealer Code",
+        "Month"
+      ],
+      "keys2": [
+        "Dealer Code",
+        "Month"
+      ],
+      "step1": "87e2cab1-73f3-4e5f-ac8e-1baca6b6b8ae",
+      "step2": "b269fd3f-a549-4dee-ac00-58eb403f4480",
+      "schemaModification2": [
+        {
+          "name": "Dealer Code",
+          "remove": true,
+          "rename": ""
+        },
+        {
+          "name": "Month",
+          "remove": true,
+          "rename": ""
+        }
+      ]
+    },
+    {
+      "type": "MergeJoin",
+      "id": "3d2ffc15-e297-4a90-b708-33895e4ce791",
+      "name": "+ budget",
+      "dependsOn": [
+        "91671433-9c06-40e6-830e-755aba35c6a1",
+        "9952ada2-c9eb-4c5d-a888-2c4b9f08e1d9"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 984,
+        "y": 348
+      },
+      "joinType": "LEFT OUTER",
+      "keys1": [
+        "Dealer Code"
+      ],
+      "keys2": [
+        "Dealer Code"
+      ],
+      "step1": "91671433-9c06-40e6-830e-755aba35c6a1",
+      "step2": "9952ada2-c9eb-4c5d-a888-2c4b9f08e1d9",
+      "schemaModification2": [
+        {
+          "name": "Dealer Code",
+          "remove": true,
+          "rename": ""
+        }
+      ]
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "41250eb0-a5b0-4dcc-9491-92463678c0e2",
+      "name": "Fill missing measures",
+      "dependsOn": [
+        "3d2ffc15-e297-4a90-b708-33895e4ce791"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 1116,
+        "y": 348
+      },
+      "expressions": [
+        {
+          "expression": "IFNULL(`Spend`, 0)",
+          "fieldName": "Spend",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Impressions`, 0)",
+          "fieldName": "Impressions",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Clicks`, 0)",
+          "fieldName": "Clicks",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Platform Leads`, 0)",
+          "fieldName": "Platform Leads",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Matched Sales`, 0)",
+          "fieldName": "Matched Sales",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Attributed Gross`, 0)",
+          "fieldName": "Attributed Gross",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Sessions`, 0)",
+          "fieldName": "Sessions",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Key Events`, 0)",
+          "fieldName": "Key Events",
+          "settings": null
+        },
+        {
+          "expression": "IFNULL(`Co-op Adjustment`, 0)",
+          "fieldName": "Co-op Adjustment",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "8443a1c0-1ad4-45c6-88f8-b2558298279c",
+      "name": "Derive KPIs",
+      "dependsOn": [
+        "41250eb0-a5b0-4dcc-9491-92463678c0e2"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 1248,
+        "y": 348
+      },
+      "expressions": [
+        {
+          "expression": "IFNULL(`Monthly Media Budget`, 0) + `Co-op Adjustment`",
+          "fieldName": "Effective Budget",
+          "settings": null
+        },
+        {
+          "expression": "CASE WHEN `Leads` = 0 THEN NULL ELSE ROUND(`Spend` / `Leads`, 2) END",
+          "fieldName": "Cost per Lead",
+          "settings": null
+        },
+        {
+          "expression": "CASE WHEN `Leads` = 0 THEN NULL ELSE `Matched Sales` / `Leads` END",
+          "fieldName": "Lead to Sale Rate",
+          "settings": null
+        },
+        {
+          "expression": "CASE WHEN `Sessions` = 0 THEN NULL ELSE `Leads` / `Sessions` END",
+          "fieldName": "Session to Lead Rate",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "WindowAction",
+      "id": "5fec7c94-94a0-4a0a-8f8a-b7a27c2cf3b3",
+      "name": "Prior month leads",
+      "dependsOn": [
+        "8443a1c0-1ad4-45c6-88f8-b2558298279c"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 1380,
+        "y": 348
+      },
+      "input": "8443a1c0-1ad4-45c6-88f8-b2558298279c",
+      "settings": {
+        "preferredDatabaseEntityType": "TEMP_VIEW"
+      },
+      "groupRules": [
+        {
+          "column": "Dealer Code",
+          "caseSensitive": false
+        }
+      ],
+      "orderRules": [
+        {
+          "column": "Month",
+          "caseSensitive": false,
+          "ascending": true
+        }
+      ],
+      "additions": [
+        {
+          "name": "Prior Month Leads",
+          "operation": {
+            "type": "OFFSET",
+            "operationType": "LAG",
+            "column": "Leads",
+            "defaultValue": null,
+            "amount": 1
+          }
+        }
+      ],
+      "tables": [
+        {}
+      ]
+    },
+    {
+      "type": "ExpressionEvaluator",
+      "id": "b684a19a-bfe6-449e-8055-eb1e0d836f49",
+      "name": "MoM change",
+      "dependsOn": [
+        "5fec7c94-94a0-4a0a-8f8a-b7a27c2cf3b3"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 1512,
+        "y": 348
+      },
+      "expressions": [
+        {
+          "expression": "CASE WHEN IFNULL(`Prior Month Leads`, 0) = 0 THEN NULL ELSE ROUND((`Leads` - `Prior Month Leads`) / `Prior Month Leads`, 4) END",
+          "fieldName": "MoM Lead Change %",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "type": "PublishToVault",
+      "id": "c9351a6f-8853-4c80-bd69-3667b1a1de5a",
+      "name": "Dealer Scorecard Monthly",
+      "dependsOn": [
+        "b684a19a-bfe6-449e-8055-eb1e0d836f49"
+      ],
+      "gui": {
+        "color": null,
+        "colorSource": null,
+        "sampleJson": null,
+        "x": 1644,
+        "y": 348
+      },
+      "dataSource": {
+        "guid": "6d5e7a0c-f7c1-4920-b6be-baa7aa5ac917",
+        "name": "Dealer Scorecard Monthly",
+        "type": "DataFlow"
+      },
+      "partitioned": false,
+      "schemaSource": "DATAFLOW",
+      "versionChainType": "REPLACE"
+    }
+  ],
+  "lastExecution": {
+    "id": 943000,
+    "beginTime": 1796102760000,
+    "endTime": 1796102941000,
+    "state": "SUCCESS",
+    "totalRowsRead": 157324,
+    "totalRowsWritten": 492
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "cardId": 1488203410,
+  "cardTitle": "Performance Band Mix — Nov 2026",
+  "pageId": 1204889321,
+  "asOf": "2026-12-01",
+  "capturedAt": "2026-12-01T07:21:44Z",
+  "method": "Card > Export > CSV (Analyzer query, svc-domo-migration, PDP exempt)",
+  "pdpApplied": false,
+  "columns": [
+    {
+      "name": "Performance Band",
+      "type": "STRING"
+    },
+    {
+      "name": "Dealers",
+      "type": "LONG"
+    }
+  ],
+  "rows": [
+    [
+      "Efficient",
+      6
+    ],
+    [
+      "On Plan",
+      22
+    ],
+    [
+      "Review",
+      13
+    ]
+  ]
+}

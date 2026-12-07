@@ -1,0 +1,185 @@
+{
+  "id": "32cc04af-2f21-4a3d-810e-4c356d258655",
+  "name": "Lead Funnel Daily",
+  "description": "Output of Magic ETL 'Lead Funnel | Daily (Prod)'.",
+  "rows": 36471,
+  "columns": 9,
+  "schema": {
+    "columns": [
+      {
+        "type": "DATE",
+        "name": "Lead Date"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer Code"
+      },
+      {
+        "type": "STRING",
+        "name": "Dealer Name"
+      },
+      {
+        "type": "STRING",
+        "name": "Region"
+      },
+      {
+        "type": "STRING",
+        "name": "Program Tier"
+      },
+      {
+        "type": "STRING",
+        "name": "Lead Channel"
+      },
+      {
+        "type": "STRING",
+        "name": "Lead Type"
+      },
+      {
+        "type": "LONG",
+        "name": "Leads"
+      },
+      {
+        "type": "LONG",
+        "name": "Converted Leads"
+      }
+    ]
+  },
+  "owner": {
+    "id": 1873320415,
+    "name": "Marcus Okafor"
+  },
+  "createdAt": "2022-04-04T17:00:00Z",
+  "updatedAt": "2026-12-01T06:12:00Z",
+  "dataCurrentAt": "2026-12-01T06:12:00Z",
+  "pdpEnabled": true,
+  "policies": [
+    {
+      "id": 9000,
+      "type": "user",
+      "name": "Region - Great Lakes",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Great Lakes"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310028
+      ]
+    },
+    {
+      "id": 9001,
+      "type": "user",
+      "name": "Region - West",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "West"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310035
+      ]
+    },
+    {
+      "id": 9002,
+      "type": "user",
+      "name": "Region - Northeast",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Northeast"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310042
+      ]
+    },
+    {
+      "id": 9003,
+      "type": "user",
+      "name": "Region - Southeast",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Southeast"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310049
+      ]
+    },
+    {
+      "id": 9004,
+      "type": "user",
+      "name": "Region - Central",
+      "filters": [
+        {
+          "column": "Region",
+          "values": [
+            "Central"
+          ],
+          "operator": "EQUALS",
+          "not": false
+        }
+      ],
+      "users": [],
+      "groups": [
+        1310056
+      ]
+    },
+    {
+      "id": 9005,
+      "type": "user",
+      "name": "All Rows - HQ",
+      "filters": [],
+      "users": [],
+      "groups": [
+        1310007,
+        1310014,
+        1310021
+      ]
+    },
+    {
+      "id": 9006,
+      "type": "system",
+      "name": "All Rows",
+      "filters": [],
+      "users": [],
+      "groups": []
+    }
+  ],
+  "stream": {
+    "dataProviderType": "dataflow",
+    "transportType": "DATAFLOW",
+    "updateMethod": "REPLACE",
+    "schedule": "Triggered by input"
+  },
+  "dataflowId": 41,
+  "extract": {
+    "file": "data/lead_funnel_daily.csv",
+    "exportedAt": "2026-12-01T07:05:00Z",
+    "method": "GET /v1/datasets/{id}/data?includeHeader=true (svc-domo-migration, PDP exempt)",
+    "rows": 36471
+  }
+}
