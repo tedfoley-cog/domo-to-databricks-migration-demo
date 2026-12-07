@@ -70,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
             existing = settings.reports_dir / "reconciliation.json"
             reconciliation = json.loads(existing.read_text()) if existing.exists() else None
         out = publish(export, inventory, reconciliation, settings)
-        print(f"workbench data -> {out.relative_to(settings.repo_root)}")
+        print(f"workbench data -> {out.relative_to(settings.repo_root) if out.is_relative_to(settings.repo_root) else out}")
     return rc
 
 

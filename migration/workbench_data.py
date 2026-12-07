@@ -21,7 +21,8 @@ def target_files(settings: Settings) -> list[dict[str, Any]]:
     for path in sorted(settings.databricks_dir.rglob("*")):
         if path.is_file() and path.suffix in TARGET_SUFFIXES and not path.name.startswith("."):
             text = path.read_text(encoding="utf-8")
-            files.append({"path": str(path.relative_to(settings.repo_root)), "lines": text.count("\n") + 1,
+            rel = path.relative_to(settings.repo_root) if path.is_relative_to(settings.repo_root) else path
+            files.append({"path": str(rel), "lines": text.count("\n") + 1,
                           "content": text if len(text) < 60_000 else text[:60_000] + "\n-- truncated --"})
     return files
 
