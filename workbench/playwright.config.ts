@@ -18,7 +18,7 @@ export default defineConfig({
     command: `npm run build && cd .. && ${process.env.PYTHON ?? "python3"} -m migration serve --port 4173`,
     env: { MDN_REPORTS_DIR: "build/ui-test-reports" },
     url: "http://127.0.0.1:4173/api/health",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
