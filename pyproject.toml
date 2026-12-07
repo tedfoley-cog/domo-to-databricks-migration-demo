@@ -15,3 +15,4 @@ ignore = ["E501", "UP038"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]
+pythonpath = ["."]
