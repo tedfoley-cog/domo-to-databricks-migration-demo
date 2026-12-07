@@ -19,7 +19,8 @@ def _write(path: Path, obj: Any) -> None:
 def target_files(settings: Settings) -> list[dict[str, Any]]:
     files = []
     for path in sorted(settings.databricks_dir.rglob("*")):
-        if path.is_file() and path.suffix in TARGET_SUFFIXES and not path.name.startswith("."):
+        if (path.is_file() and path.suffix in TARGET_SUFFIXES and not path.name.startswith(".")
+                and path.resolve().is_relative_to(settings.databricks_dir.resolve())):
             text = path.read_text(encoding="utf-8")
             rel = Path("databricks") / path.relative_to(settings.databricks_dir)
             files.append({"path": rel.as_posix(), "lines": text.count("\n") + 1,
