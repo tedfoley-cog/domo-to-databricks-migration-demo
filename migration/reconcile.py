@@ -139,7 +139,11 @@ def _order_violation(snap: dict[str, Any], card: dict[str, Any], rows: list[Any]
     """First row index where the widget output breaks the card's column orderBy (ties are allowed)."""
     order_by = (card.get("definition", {}).get("subscriptions", {}).get("main", {}) or {}).get("orderBy") or []
     names = [c["name"] for c in snap["columns"]]
-    keys = [(names.index(o["column"]), o.get("order", "ASCENDING") == "DESCENDING") for o in order_by if o.get("column") in names]
+    keys = []
+    for o in order_by:
+        if o.get("column") not in names:
+            break  # rows are only ordered by the leading keys we can see in the output
+        keys.append((names.index(o["column"]), o.get("order", "ASCENDING") == "DESCENDING"))
     if not keys:
         return None
 

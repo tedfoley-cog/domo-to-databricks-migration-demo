@@ -57,3 +57,12 @@ def test_card_order_violation_respects_ties():
     card = {"definition": {"subscriptions": {"main": {"orderBy": [{"column": "Leads", "order": "DESCENDING"}]}}}}
     assert _order_violation(snap, card, [["a", 9], ["b", 9], ["c", 3]]) is None
     assert _order_violation(snap, card, [["c", 3], ["a", 9]]) == 1
+
+
+def test_card_order_ignores_keys_after_an_unprojected_formula():
+    from migration.reconcile import _order_violation
+
+    snap = {"columns": [{"name": "Dealer Name"}, {"name": "Days"}]}
+    card = {"definition": {"subscriptions": {"main": {"orderBy": [{"formulaId": "calc_1", "order": "DESCENDING"},
+                                                                   {"column": "Dealer Name", "order": "ASCENDING"}]}}}}
+    assert _order_violation(snap, card, [["Zeta", 12], ["Alpha", 9]]) is None
