@@ -130,7 +130,7 @@ def rewrite_metric_view_query(sql: str, views: dict[str, MetricView]) -> str:
     mv_filter = mv.spec.get("filter")
     if where:
         w = mv.substitute_fields(where.group("w")).strip()
-        w = f" ({mv.substitute_fields(mv_filter)}) AND ({w}) " if mv_filter else f" {w} "
+        w = f" ({mv.substitute_fields(mv_filter)}) AND ({w}\n) " if mv_filter else f" {w}\n "
         rest = rest[: where.start("w")] + w + rest[where.end("w"):]
     elif mv_filter:
         rest = f" WHERE {mv.substitute_fields(mv_filter)} " + rest

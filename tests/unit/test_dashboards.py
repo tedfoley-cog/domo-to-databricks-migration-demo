@@ -55,4 +55,10 @@ def test_wrapped_aggregates_are_not_grouped():
 def test_metric_view_filter_wraps_or_predicates():
     mv = MetricView("kpis", {**MV.spec, "filter": "active = true"})
     sql = rewrite_metric_view_query("SELECT MEASURE(Leads) FROM main.mart.kpis WHERE Region = 'A' OR Region = 'B'", {"kpis": mv})
-    assert "WHERE (active = true) AND ((region) = 'A' OR (region) = 'B')" in sql
+    assert "WHERE (active = true) AND ((region) = 'A' OR (region) = 'B'\n)" in sql
+
+
+def test_trailing_comment_in_where_does_not_swallow_clauses():
+    mv = MetricView("kpis", {**MV.spec, "filter": "active = true"})
+    sql = rewrite_metric_view_query("SELECT Region, MEASURE(Leads) FROM kpis WHERE Region = 'A' -- east only\nGROUP BY Region", {"kpis": mv})
+    assert "-- east only\n) GROUP BY" in sql
