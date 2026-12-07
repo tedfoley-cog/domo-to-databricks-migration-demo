@@ -67,7 +67,7 @@ def make_handler(settings: Settings, dist: Path, repo: DecisionRepository, run: 
 
         def _body(self) -> dict[str, Any]:
             length = int(self.headers.get("Content-Length") or 0)
-            if length > 64_000:
+            if not 0 <= length <= 64_000:
                 raise ValidationError({"body": "Request too large."})
             try:
                 data = json.loads(self.rfile.read(length) or b"{}")
