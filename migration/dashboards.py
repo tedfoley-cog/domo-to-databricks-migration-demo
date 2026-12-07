@@ -110,7 +110,7 @@ def load_metric_views(directory: Path) -> dict[str, MetricView]:
 
 
 def rewrite_metric_view_query(sql: str, views: dict[str, MetricView]) -> str:
-    sql = strip_catalog(re.sub(r"--[^\n]*", "", sql))
+    sql = strip_catalog(re.sub(r"('(?:[^']|'')*')|--[^\n]*", lambda c: c.group(1) or "", sql))
     m = QUERY.match(sql.strip().rstrip(";"))
     if not m or _ident(m.group("source")) not in views:
         return sql

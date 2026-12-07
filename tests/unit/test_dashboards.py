@@ -62,3 +62,8 @@ def test_trailing_comment_in_where_does_not_swallow_clauses():
     mv = MetricView("kpis", {**MV.spec, "filter": "active = true"})
     sql = rewrite_metric_view_query("SELECT Region, MEASURE(Leads) FROM kpis WHERE Region = 'A' -- limit to east\nGROUP BY Region", {"kpis": mv})
     assert "--" not in sql and "WHERE (active = true) AND ((region) = 'A'\n) GROUP BY" in sql
+
+
+def test_double_dash_inside_string_literal_is_kept():
+    sql = rewrite_metric_view_query("SELECT Region FROM kpis WHERE Region = 'A--B' -- note", {"kpis": MV})
+    assert "'A--B'" in sql and "note" not in sql
